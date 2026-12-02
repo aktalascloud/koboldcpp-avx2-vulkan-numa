@@ -1,8 +1,8 @@
 diff --git a/koboldcpp.py b/koboldcpp.py
-index 727896b52..eb6e25d23 100644
+index 5b244ff72..837c8cc7c 100644
 --- a/koboldcpp.py
 +++ b/koboldcpp.py
-@@ -9596,6 +9596,9 @@ Change Mode<br>
+@@ -9556,6 +9556,9 @@ Change Mode<br>
                              genresp = (json.dumps({"created":int(time.time()),"data":[{"b64_json":gendat}],"background":"opaque","output_format":"png","size":response_size,"quality":"medium"}).encode())
                          else:
                              genresp = (json.dumps({"images":[gendat],"parameters":{},"info":geninfo,"animated":genanim,"extra_data":gendatextra, "final_frame":genfinalframe}).encode())
@@ -13,13 +13,21 @@ index 727896b52..eb6e25d23 100644
                              self.send_response(202 if is_sdcpp_imggen else 200)
                              self.send_header('content-length', str(len(genresp)))
 diff --git a/otherarch/sdcpp/sdtype_adapter.cpp b/otherarch/sdcpp/sdtype_adapter.cpp
-index fbfe23a7b..a6c206a79 100644
+index d81ece05e..624956f57 100644
 --- a/otherarch/sdcpp/sdtype_adapter.cpp
 +++ b/otherarch/sdcpp/sdtype_adapter.cpp
-@@ -3060,6 +3060,13 @@ sd_generation_outputs sdtype_generate(const sd_generation_inputs inputs)
+@@ -17,6 +17,7 @@
+ #include <cinttypes>
+ #include <algorithm>
+ #include <filesystem>
++#include <fstream>
+ #include <set>
+ #include <tuple>
+ #include <type_traits>
+@@ -3423,6 +3424,13 @@ sd_generation_outputs sdtype_generate(const sd_generation_inputs inputs)
  
-         fflush(stdout);
- 
+         // settle the resolved parameters into the video generation options;
+         // only request-present fields are set (absent = library default)
 +        // KCPP_WAN_LATENT_ONLY_RESULT: fail closed on stale/missing snapshots.
 +        const char* latent_only_env=std::getenv("KCPP_WAN_LATENT_ONLY");
 +        const char* latent_path_env=std::getenv("KCPP_WAN_LATENT_SNAPSHOT");
@@ -27,13 +35,13 @@ index fbfe23a7b..a6c206a79 100644
 +        if (latent_only && (!latent_path_env || !*latent_path_env || std::filesystem::exists(std::filesystem::u8path(latent_path_env)))) {
 +            return sd_generation.error("KCPP: latent-only video requires a fresh owned capture path");
 +        }
-         vid_result = nullptr;
-         generated_audio = nullptr;
-         int output_fps = gp.vid.fps;
-@@ -3088,6 +3095,27 @@ sd_generation_outputs sdtype_generate(const sd_generation_inputs inputs)
-             generated_audio = vid_result->audio;
-             output_fps = vid_result->fps;
-         }
+         sd_result_t* vid_result = nullptr;
+         {
+             auto* opt = sd_vid_gen_opt_create();
+@@ -3489,6 +3497,25 @@ sd_generation_outputs sdtype_generate(const sd_generation_inputs inputs)
+ 
+         fflush(stdout);
+ 
 +        if (latent_only) {
 +            std::ifstream snapshot(std::filesystem::u8path(latent_path_env),std::ios::binary|std::ios::ate);
 +            const auto length=snapshot.tellg();snapshot.seekg(0);
@@ -44,25 +52,23 @@ index fbfe23a7b..a6c206a79 100644
 +                length==static_cast<std::streamoff>(60+count*4) && shape[0]>0 && shape[0]<=256 && shape[1]>0 && shape[1]<=256 &&
 +                shape[2]>0 && shape[2]<=31 && shape[3]==48 && shape[4]==1 &&
 +                count==static_cast<uint64_t>(shape[0]*shape[1]*shape[2]*48) &&
-+                shape[0]*16==vid_gen_params.width && shape[1]*16==vid_gen_params.height && (shape[2]-1)*4+1==gp.vid.req_frames;
-+            free_sd_video_generation_result(vid_result);
-+            vid_result=nullptr;
-+            generated_audio=nullptr;
++                shape[0]*16==gp.width && shape[1]*16==gp.height && (shape[2]-1)*4+1==gp.vid_req_frames;
++            if (vid_result != nullptr) sd_result_free(vid_result);
 +            if (!valid) return sd_generation.error("KCPP: incomplete or incompatible Wan latent export");
 +            sd_generation.reset();
-+            sd_generation.info=nlohmann::json({{"operation","wan_latents"},{"kcpp_wan_latents_ready",true},{"seed",vid_gen_params.seed},
-+                {"frames",gp.vid.req_frames},{"width",vid_gen_params.width},{"height",vid_gen_params.height}}).dump();
++            sd_generation.info=nlohmann::json({{"operation","wan_latents"},{"kcpp_wan_latents_ready",true},{"seed",gp.seed},
++                {"frames",gp.vid_req_frames},{"width",gp.width},{"height",gp.height}}).dump();
 +            printf("KCPP: Wan latent-only operation complete; no RGB decoder executed.\n");
 +            return sd_generation.outputs(1);
 +        }
-         if(!sd_is_quiet && sddebugmode==1)
-         {
-             printf("\nRequested Vid Frames: %d, Generated Vid Frames: %d\n",gp.vid.req_frames, generated_num_results);
+         generated_audio = KcppAudio{};
+         int output_fps = gp.vid_fps;
+         if (vid_result != nullptr) {
 diff --git a/otherarch/sdcpp/src/pipeline/diffusion_engine.cpp b/otherarch/sdcpp/src/pipeline/diffusion_engine.cpp
-index ba601ba67..e0191d63d 100644
+index 510c71053..64fa052d0 100644
 --- a/otherarch/sdcpp/src/pipeline/diffusion_engine.cpp
 +++ b/otherarch/sdcpp/src/pipeline/diffusion_engine.cpp
-@@ -3134,6 +3134,12 @@ sd::Tensor<float> StableDiffusionGGML::decode_first_stage(const sd::Tensor<float
+@@ -3136,6 +3136,12 @@ sd::Tensor<float> StableDiffusionGGML::decode_first_stage(const sd::Tensor<float
          std::filesystem::rename(partial,target,error);
          if (error) { std::filesystem::remove(partial,error);LOG_ERROR("Wan latent capture commit failed");return {}; }
          LOG_INFO("Saved Wan5B raw posterior snapshot: %llu float32 values",static_cast<unsigned long long>(count));

@@ -1,16 +1,16 @@
 diff --git a/otherarch/sdcpp/sdtype_adapter.cpp b/otherarch/sdcpp/sdtype_adapter.cpp
-index cd4dcf4b0..fbfe23a7b 100644
+index 94abb1e66..d81ece05e 100644
 --- a/otherarch/sdcpp/sdtype_adapter.cpp
 +++ b/otherarch/sdcpp/sdtype_adapter.cpp
-@@ -343,6 +343,7 @@ struct KcppLoadParams {
-     int quant = 0;              // decoded into wtype
-     bool flash_attention = false;
-     bool taesd = false;
+@@ -389,6 +389,7 @@ struct SDLoadParams {
+     std::string vae_path;
+     std::string audio_vae_path;
+     std::string taesd_path;
 +    bool wan_split_vae = false;
-     int tiled_vae_threshold = 0;
-     std::string upscaler_filename;
-     int img_hard_limit = 0;
-@@ -1555,6 +1556,18 @@ static void kcpp_set_model_paths(SDLoadParams& lp, KcppLoadParams& klp)
+     std::string uncond_diffusion_model_path;
+     std::string clip_vision_path;
+     std::string llm_path;
+@@ -1794,6 +1795,18 @@ static void kcpp_set_model_paths(SDLoadParams& lp, KcppLoadParams& klp)
          klp.photomaker_enabled = false;
      }
  
@@ -23,25 +23,27 @@ index cd4dcf4b0..fbfe23a7b 100644
 +            GGML_ABORT("Reviewed split Wan decoder unavailable");
 +        }
 +        kcpp_taesd_path = kcpp_wan_tae_decoder;
-+        klp.wan_split_vae = true;
++        lp.wan_split_vae = true;
 +        printf("KCPP: Wan5B full image encoder / independent Tiny video decoder enabled.\n");
 +    }
      //for models with TAE suppport, if vae is set, tae is off, and it looks like a tae, swap to tae
      if(kcpp_taesd_path=="" && !lp.vae_path.empty() && toLowerCase(lp.vae_path).rfind("tae")!=std::string::npos)
      {
-@@ -1873,6 +1886,7 @@ bool sdtype_load_model(const sd_load_model_inputs inputs) {
-     params.vae_path = lp.vae_path.c_str();
-     params.audio_vae_path = lp.audio_vae_path.c_str();
-     params.taesd_path = lp.taesd_path.c_str();
-+    if (klp.wan_split_vae) { params.tae_preview_only = true; }
-     params.photo_maker_path = lp.photo_maker_path.c_str();
-     params.tokenizer = lp.tokenizer.c_str();
-     params.clip_vision_path = lp.clip_vision_path.c_str();
+@@ -2014,6 +2027,9 @@ static sd_ctx_t* create_sd_context(const LoadParams& lp, const std::set<std::str
+     if (!lp.taesd_path.empty()) {
+         sd_opt_check("taesd_path", sd_opt_set_string(opt, "taesd_path", lp.taesd_path.c_str()));
+     }
++    if (lp.wan_split_vae) {
++        sd_opt_check("tae_preview_only", sd_opt_set_bool(opt, "tae_preview_only", true));
++    }
+     for (const auto& f : load_i32) {
+         if (f.settle && sd_check_key(present, f.out)) {
+             sd_opt_check(f.out, sd_opt_set_int(opt, f.out, lp.*f.p));
 diff --git a/otherarch/sdcpp/src/pipeline/diffusion_engine.cpp b/otherarch/sdcpp/src/pipeline/diffusion_engine.cpp
-index 03d360764..f85664ff6 100644
+index 473b14b83..9daade279 100644
 --- a/otherarch/sdcpp/src/pipeline/diffusion_engine.cpp
 +++ b/otherarch/sdcpp/src/pipeline/diffusion_engine.cpp
-@@ -3088,27 +3088,35 @@ sd::Tensor<float> StableDiffusionGGML::decode_first_stage(const sd::Tensor<float
+@@ -3090,27 +3090,35 @@ sd::Tensor<float> StableDiffusionGGML::decode_first_stage(const sd::Tensor<float
      auto image_latents                = version == VERSION_P_H3_IMAGE && x.dim() == 5
                                              ? sd::ops::slice(x, 3, 0, get_latent_channel())
                                              : x;
