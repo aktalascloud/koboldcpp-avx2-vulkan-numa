@@ -615,7 +615,7 @@ static void ggml_compute_forward_add_q_f32(
     GGML_ASSERT(nb1 <= nb2);
     GGML_ASSERT(nb2 <= nb3);
 
-    GGML_ASSERT(ggml_is_quantized(src0->type) || src0->type == GGML_TYPE_F8_E4M3);
+    GGML_ASSERT(ggml_is_quantized(src0->type) || ggml_needs_scale(src0->type));
     GGML_ASSERT(src1->type == GGML_TYPE_F32);
     GGML_ASSERT(ne00 % ggml_blck_size(type) == 0);
 
@@ -965,7 +965,7 @@ static void ggml_compute_forward_add1_q_f32(
     GGML_ASSERT(nb1 <= nb2);
     GGML_ASSERT(nb2 <= nb3);
 
-    GGML_ASSERT(ggml_is_quantized(src0->type) || src0->type == GGML_TYPE_F8_E4M3);
+    GGML_ASSERT(ggml_is_quantized(src0->type) || ggml_needs_scale(src0->type));
     GGML_ASSERT(dst->type == src0->type);
     GGML_ASSERT(src1->type == GGML_TYPE_F32);
 
@@ -9081,8 +9081,8 @@ static void ggml_compute_forward_flash_attn_ext_f16_one_chunk(
     const ggml_tensor * mask  = dst->src[3];
     const ggml_tensor * sinks = dst->src[4];
     const ggml_tensor * kv_rows = dst->src[5];
-    const ggml_tensor * bias_table   = dst->src[6];
-    const ggml_tensor * bias_indices = dst->src[7];
+    const ggml_tensor * bias      = dst->src[6];
+    const ggml_tensor * bias_idxs = dst->src[7];
 
     GGML_TENSOR_LOCALS(int64_t, neq, q,   ne)
     GGML_TENSOR_LOCALS(size_t,  nbq, q,   nb)
@@ -9124,7 +9124,7 @@ static void ggml_compute_forward_flash_attn_ext_f16_one_chunk(
     const int64_t rv2 = neq2/nev2;
     const int64_t rv3 = neq3/nev3;
 
-    const int64_t n_bins = bias_table ? bias_table->ne[0] : 0;
+    const int64_t n_bins = bias ? bias->ne[0] : 0;
 
     // parallelize by q rows using ggml_vec_dot_f32
 
@@ -9190,8 +9190,8 @@ static void ggml_compute_forward_flash_attn_ext_f16_one_chunk(
         const int32_t * rows = kv_rows ? (const int32_t *) ((const char *) kv_rows->data + iq3*kv_rows->nb[1]) : nullptr;
 
         // bias rows of this query and head, queries of all streams are flattened
-        const float   * bias = bias_table   ? (const float   *) ((const char *) bias_table->data   + (iq3*neq1 + iq1)*bias_table->nb[2] + iq2*bias_table->nb[1]) : nullptr;
-        const int32_t * bins = bias_indices ? (const int32_t *) ((const char *) bias_indices->data + (iq3*neq1 + iq1)*bias_indices->nb[1]) : nullptr;
+        const float   * bias_row = bias      ? (const float   *) ((const char *) bias->data      + (iq3*neq1 + iq1)*bias->nb[2] + iq2*bias->nb[1]) : nullptr;
+        const int32_t * bins     = bias_idxs ? (const int32_t *) ((const char *) bias_idxs->data + (iq3*neq1 + iq1)*bias_idxs->nb[1]) : nullptr;
 
         // online softmax / attention
         // loop over n_kv and n_head_kv
@@ -9199,9 +9199,9 @@ static void ggml_compute_forward_flash_attn_ext_f16_one_chunk(
 
         for (int64_t ic = ic_start; ic < ic_end; ++ic) {
             float mv = mp ? GGML_CPU_FP16_TO_FP32(mp[ic]) : 0.0f;
-            if (bias) {
+            if (bias_row) {
                 GGML_ASSERT(bins[ic] >= 0 && bins[ic] < n_bins);
-                mv += bias[bins[ic]];
+                mv += bias_row[bins[ic]];
             }
             mv *= slope;
             if (mv == -INFINITY) {
@@ -9381,9 +9381,9 @@ static void ggml_compute_forward_flash_attn_ext_tiled(
     const ggml_tensor * kv_rows = dst->src[5];
     const int64_t n_kv_cols = kv_rows ? kv_rows->ne[0] : nek1;
 
-    const ggml_tensor * bias_table   = dst->src[6];
-    const ggml_tensor * bias_indices = dst->src[7];
-    const int64_t n_bins = bias_table ? bias_table->ne[0] : 0;
+    const ggml_tensor * bias      = dst->src[6];
+    const ggml_tensor * bias_idxs = dst->src[7];
+    const int64_t n_bins = bias ? bias->ne[0] : 0;
 
     int ir = ir0;
     while (ir < ir1) {
@@ -9463,13 +9463,13 @@ static void ggml_compute_forward_flash_attn_ext_tiled(
                 bool can_skip = true;
                 for (int tq = 0; tq < tile_rows; tq++) {
                     const ggml_fp16_t * mp_row = (const ggml_fp16_t *)((const char *) mask->data + (iq1 + tq)*mask->nb[1] + (iq2%mask->ne[2])*mask->nb[2] + (iq3%mask->ne[3])*mask->nb[3]);
-                    const float   * bias = bias_table   ? (const float   *) ((const char *) bias_table->data   + (iq3*neq1 + iq1 + tq)*bias_table->nb[2] + iq2*bias_table->nb[1]) : nullptr;
-                    const int32_t * bins = bias_indices ? (const int32_t *) ((const char *) bias_indices->data + (iq3*neq1 + iq1 + tq)*bias_indices->nb[1]) : nullptr;
+                    const float   * bias_row = bias      ? (const float   *) ((const char *) bias->data      + (iq3*neq1 + iq1 + tq)*bias->nb[2] + iq2*bias->nb[1]) : nullptr;
+                    const int32_t * bins     = bias_idxs ? (const int32_t *) ((const char *) bias_idxs->data + (iq3*neq1 + iq1 + tq)*bias_idxs->nb[1]) : nullptr;
                     for (int tk = 0; tk < kv_tile; tk++) {
                         float m = GGML_CPU_FP16_TO_FP32(mp_row[ic + tk]);
-                        if (bias) {
+                        if (bias_row) {
                             GGML_ASSERT(bins[ic + tk] >= 0 && bins[ic + tk] < n_bins);
-                            m += bias[bins[ic + tk]];
+                            m += bias_row[bins[ic + tk]];
                         }
                         mask32[tq * KV_TILE_SZ + tk] = slope * m;
                         if (mask32[tq * KV_TILE_SZ + tk] != -INFINITY) {
@@ -9822,7 +9822,7 @@ static void ggml_compute_forward_flash_attn_ext_f16(
 void ggml_compute_forward_flash_attn_ext(
         const ggml_compute_params * params,
         ggml_tensor * dst) {
-    GGML_ASSERT(ggml_validate_flash_attn_ext_indexed_bias(dst));
+    GGML_ASSERT(!ggml_flash_attn_ext_has_bias(dst) || ggml_flash_attn_ext_bias_is_indexed(dst));
     switch (ggml_prec_get_acc(dst)) {
         case GGML_PREC_UNDEFINED:
         case GGML_PREC_F32:
@@ -10351,8 +10351,30 @@ static void ggml_compute_forward_ssm_scan_f32(
 
                         sumf = GGML_F32xt_REDUCE_ONE(sum);
     #elif defined(__riscv_v)
-                        // todo: RVV implementation
-                        const int np = 0;
+                        int64_t np = 0;
+                        if (!params->use_ref) {
+                            const size_t vlmax = __riscv_vsetvlmax_e32m4();
+                            vfloat32m4_t sum = __riscv_vfmv_v_f_f32m4(0.0f, vlmax);
+
+                            for (int64_t i0 = 0; i0 < nc; ) {
+                                const size_t vl = __riscv_vsetvl_e32m4(nc - i0);
+                                vfloat32m4_t t0 = __riscv_vle32_v_f32m4(s0 + i0 + ii*nc, vl);
+                                vfloat32m4_t t1 = __riscv_vle32_v_f32m4(B + i0 + g*nc, vl);
+                                vfloat32m4_t t2 = __riscv_vle32_v_f32m4(C + i0 + g*nc, vl);
+
+                                t0 = __riscv_vfmul_vf_f32m4(t0, dA, vl);
+                                t1 = __riscv_vfmul_vf_f32m4(t1, x_dt, vl);
+                                t0 = __riscv_vfadd_vv_f32m4(t0, t1, vl);
+
+                                sum = __riscv_vfmacc_vv_f32m4_tu(sum, t0, t2, vl);
+                                __riscv_vse32_v_f32m4(s + i0 + ii*nc, t0, vl);
+                                i0 += vl;
+                            }
+
+                            vfloat32m1_t zero = __riscv_vfmv_v_f_f32m1(0.0f, 1);
+                            sumf = __riscv_vfmv_f_s_f32m1_f32(__riscv_vfredusum_vs_f32m4_f32m1(sum, zero, vlmax));
+                            np = nc;
+                        }
     #else
                         const int np = (nc & ~(GGML_F32_STEP - 1));
 
@@ -12948,143 +12970,4 @@ void ggml_compute_forward_lightning_indexer(
             }
         }
     }
-}
-
-// ---- sense nova loop: fused residual stream routers ----
-// sense nova loop residual stream routers, fused.
-//
-// The router is small but fiddly: an RMS norm over the two streams flattened together, eight
-// logits, two gates per stream, a gate per stream for the sublayer output, and a 2x2 mixing
-// matrix that twenty sinkhorn passes of row-then-column normalisation (in log space) turn into a
-// doubly stochastic one. Ninety six of those per token is a mountain of tiny graph nodes, so the
-// whole thing lives here as a single op.
-//
-// Inputs may be views (the streams come out of the merge op as two halves of one buffer), so rows
-// are addressed through nb[1] and nb[2]; elements inside a row are unit stride.
-
-void ggml_compute_forward_mhc_route(const struct ggml_compute_params * params, struct ggml_tensor * dst) {
-    const struct ggml_tensor * a    = dst->src[0];
-    const struct ggml_tensor * b    = dst->src[1];
-    const struct ggml_tensor * w    = dst->src[2];
-    const struct ggml_tensor * bias = dst->src[3];
-
-    GGML_ASSERT(a->type == GGML_TYPE_F32 && b->type == GGML_TYPE_F32);
-    GGML_ASSERT(w->type == GGML_TYPE_F32 && bias->type == GGML_TYPE_F32);
-    GGML_ASSERT(ggml_is_contiguous(w) && ggml_is_contiguous(bias));
-    GGML_ASSERT(ggml_is_contiguous(dst));
-    GGML_ASSERT(a->nb[0] == sizeof(float) && b->nb[0] == sizeof(float));
-
-    const int64_t d     = a->ne[0];
-    const int64_t n_tok = a->ne[1];
-    const int64_t n_str = a->ne[2];
-
-    GGML_ASSERT(b->ne[0] == d && b->ne[1] == n_tok && b->ne[2] == n_str);
-    GGML_ASSERT(w->ne[0] == 2*d && w->ne[1] == 8);
-
-    const float * pw    = (const float *) w->data;
-    const float * pbias = (const float *) bias->data;
-    float       * out   = (float *) dst->data;
-
-    const int sink_iters = 20;
-
-    for (int64_t s = 0; s < n_str; ++s) {
-        for (int64_t t = params->ith; t < n_tok; t += params->nth) {
-            const float * va = (const float *) ((const char *) a->data + t*a->nb[1] + s*a->nb[2]);
-            const float * vb = (const float *) ((const char *) b->data + t*b->nb[1] + s*b->nb[2]);
-            float       * po = out + t*(d + 6) + s*n_tok*(d + 6);
-
-            float ss = 0.0f;
-            for (int64_t i = 0; i < d; ++i) {
-                ss += va[i]*va[i] + vb[i]*vb[i];
-            }
-            const float rms = 1.0f/sqrtf(ss/(2.0f*d) + 1e-6f);
-
-            float lg[8];
-            for (int k = 0; k < 8; ++k) {
-                const float * wk = pw + k*2*d;
-                float acc = 0.0f;
-                for (int64_t i = 0; i < d; ++i) {
-                    acc += wk[i]*va[i] + wk[d + i]*vb[i];
-                }
-                lg[k] = acc*rms + pbias[k];
-            }
-
-            const float pre0  = 1.0f/(1.0f + expf(-lg[0]));
-            const float pre1  = 1.0f/(1.0f + expf(-lg[1]));
-            const float post0 = 2.0f/(1.0f + expf(-lg[2]));
-            const float post1 = 2.0f/(1.0f + expf(-lg[3]));
-
-            float m[2][2] = { { lg[4], lg[5] }, { lg[6], lg[7] } };
-            for (int it = 0; it < sink_iters; ++it) {
-                for (int r = 0; r < 2; ++r) {
-                    const float mx  = m[r][0] > m[r][1] ? m[r][0] : m[r][1];
-                    const float lse = mx + logf(expf(m[r][0] - mx) + expf(m[r][1] - mx));
-                    m[r][0] -= lse;
-                    m[r][1] -= lse;
-                }
-                for (int c = 0; c < 2; ++c) {
-                    const float mx  = m[0][c] > m[1][c] ? m[0][c] : m[1][c];
-                    const float lse = mx + logf(expf(m[0][c] - mx) + expf(m[1][c] - mx));
-                    m[0][c] -= lse;
-                    m[1][c] -= lse;
-                }
-            }
-
-            for (int64_t i = 0; i < d; ++i) {
-                po[i] = pre0*va[i] + pre1*vb[i];
-            }
-            po[d + 0] = post0;
-            po[d + 1] = post1;
-            po[d + 2] = expf(m[0][0]);
-            po[d + 3] = expf(m[0][1]);
-            po[d + 4] = expf(m[1][0]);
-            po[d + 5] = expf(m[1][1]);
-        }
-    }
-}
-
-void ggml_compute_forward_mhc_merge(const struct ggml_compute_params * params, struct ggml_tensor * dst) {
-    const struct ggml_tensor * a      = dst->src[0];
-    const struct ggml_tensor * b      = dst->src[1];
-    const struct ggml_tensor * x      = dst->src[2];
-    const struct ggml_tensor * packed = dst->src[3];
-
-    GGML_ASSERT(a->type == GGML_TYPE_F32 && b->type == GGML_TYPE_F32);
-    GGML_ASSERT(x->type == GGML_TYPE_F32 && packed->type == GGML_TYPE_F32);
-    GGML_ASSERT(ggml_is_contiguous(dst));
-    GGML_ASSERT(a->nb[0] == sizeof(float) && x->nb[0] == sizeof(float) && packed->nb[0] == sizeof(float));
-
-    const int64_t d     = a->ne[0];
-    const int64_t n_tok = a->ne[1];
-    const int64_t n_str = a->ne[2];
-
-    const float * pp  = (const float *) packed->data;
-    float       * out = (float *) dst->data;
-
-    for (int64_t s = 0; s < n_str; ++s) {
-        for (int64_t t = params->ith; t < n_tok; t += params->nth) {
-            const float * va = (const float *) ((const char *) a->data + t*a->nb[1] + s*a->nb[2]);
-            const float * vb = (const float *) ((const char *) b->data + t*b->nb[1] + s*b->nb[2]);
-            const float * vx = (const float *) ((const char *) x->data + t*x->nb[1] + s*x->nb[2]);
-            const float * vp = (const float *) ((const char *) packed->data + t*packed->nb[1] + s*packed->nb[2]);
-            float       * vo = out + t*2*d + s*n_tok*2*d;
-
-            const float post0 = vp[d + 0];
-            const float post1 = vp[d + 1];
-            const float m00   = vp[d + 2];
-            const float m01   = vp[d + 3];
-            const float m10   = vp[d + 4];
-            const float m11   = vp[d + 5];
-
-            for (int64_t i = 0; i < d; ++i) {
-                const float vav = va[i];
-                const float vbv = vb[i];
-                const float vxv = vx[i];
-                vo[i]     = m00*vav + m01*vbv + post0*vxv;
-                vo[d + i] = m10*vav + m11*vbv + post1*vxv;
-            }
-        }
-    }
-
-    GGML_UNUSED(pp);
 }

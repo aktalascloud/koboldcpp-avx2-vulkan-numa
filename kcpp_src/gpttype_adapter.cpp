@@ -219,7 +219,7 @@ static std::map<int,std::vector<int>> antislop_banned_token_ids; //first is the 
 static int savestate_limit = 0;
 static std::vector<savestate_data> savestates;
 static const int smartcache_rnn_lifeboat_min_prompt_tokens = 2048;
-static const int smartcache_rnn_lifeboat_percent = 65;
+static const int smartcache_rnn_lifeboat_percent = 70;
 static const int smartcache_rnn_lifeboat_extra_slot_min_user_slots = 4;
 
 extern bool kcpp_permit_any_repack;
@@ -1074,12 +1074,6 @@ static void speculative_decoding_setup(std::string spec_model_filename, llama_co
     else if(draft_spec_type == COMMON_SPECULATIVE_TYPE_DRAFT_DFLASH)
     {
         printf("Detected DFlash draft model, using llama.cpp DFlash speculative decoding.\n");
-        if (llama_get_model(main_ctx)->arch == LLM_ARCH_SENSENOVA_LOOP &&
-            draft_ctx_params.type_k == GGML_TYPE_Q4_0 && draft_ctx_params.type_v == GGML_TYPE_Q4_0) {
-            // The matched SenseNova draft uses Q8_0 KV with the compact Q4_0 target cache.
-            draft_ctx_params.type_k = GGML_TYPE_Q8_0;
-            draft_ctx_params.type_v = GGML_TYPE_Q8_0;
-        }
         draft_ctx_params.ctx_other = main_ctx;
         speculative_apply_block_draft_output_limits(draft_ctx_params, draft_spec_type);
     }
@@ -1194,17 +1188,18 @@ static speculative_draft_result speculative_decoding_eval_chunk(llama_context * 
     dp.result = &drafted_ids;
 
     common_speculative_draft(draft_spec);
+
+    llama_tokens real_embd;
+    real_embd.reserve(drafted_ids.size() + 1);
+    real_embd.push_back(embd[0]);
     if(drafted_ids.empty())
     {
-        kcpp_flush_log_output();
-        printf("\nERROR: Draft model produced no draft tokens!\n");
-        fflush(stdout);
+        // Decode the anchor and update the draft state when the draft declines this round.
+        kcpp_embd_batch batch = kcpp_embd_batch(real_embd, n_past, use_mrope, draft_is_mtp);
+        results.draft_success = kcpp_decode_main_and_spec(main_ctx, batch.batch) == 0;
         return results;
     }
 
-    std::vector<llama_token> real_embd;
-    real_embd.reserve(drafted_ids.size() + 1);
-    real_embd.push_back(embd[0]);
     for(size_t i = 0; i < drafted_ids.size(); ++i)
     {
         real_embd.push_back(drafted_ids[i]);
@@ -2690,29 +2685,29 @@ static void load_grammar(const std::string & gammarstr)
     }
 }
 
-static bool kcpp_uses_dflash_media(llama_context * ctx) {
-    return draft_spec && draft_ctx && draft_spec_type_active == COMMON_SPECULATIVE_TYPE_DRAFT_DFLASH &&
-        llama_get_model(ctx)->arch == LLM_ARCH_SENSENOVA_LOOP;
+static bool kcpp_speculative_media_enabled()
+{
+    return draft_spec && draft_ctx &&
+        (draft_spec_type_active == COMMON_SPECULATIVE_TYPE_DRAFT_DSPARK ||
+         draft_spec_type_active == COMMON_SPECULATIVE_TYPE_DRAFT_DFLASH ||
+         draft_spec_type_active == COMMON_SPECULATIVE_TYPE_DRAFT_MTP);
 }
 
-static int32_t kcpp_decode_media_text(llama_context * ctx, llama_batch batch) {
-    if (kcpp_uses_dflash_media(ctx)) {
-        return kcpp_decode_main_and_spec(ctx, batch);
-    }
-    return llama_decode(ctx, batch);
-}
-
-static int32_t kcpp_process_dflash_media(const mtmd_helper_embd_batch * view, void * user_data) {
+static int32_t kcpp_process_media_speculative(const mtmd_helper_embd_batch * media, void * user_data)
+{
     auto * ctx = static_cast<llama_context *>(user_data);
     common_batch batch(ctx);
-    for (int32_t i = 0; i < view->n_tokens; ++i) {
-        llama_pos pos[GGML_MROPE_SECTIONS] = {};
-        for (int32_t j = 0; j < view->n_pos; ++j) {
-            pos[j] = view->pos[j * view->n_tokens + i];
+    for(int32_t i = 0; i < media->n_tokens; ++i)
+    {
+        llama_pos pos[4] = { 0, 0, 0, 0 };
+        for(int32_t j = 0; j < media->n_pos; ++j)
+        {
+            pos[j] = media->pos[j * media->n_tokens + i];
         }
-        batch.add_embd({ view->embd + (size_t) i * view->n_embd, 1, (size_t) view->n_embd },
-                       pos, view->seq_id, false);
+        batch.add_embd({ media->embd + (size_t) i * media->n_embd, 1, (size_t) media->n_embd },
+                       pos, media->seq_id, false);
     }
+    // Consume target features before the next target decode overwrites them.
     return common_speculative_process(draft_spec, batch) ? 0 : 1;
 }
 
@@ -2721,16 +2716,47 @@ static bool kcpp_eval_media(llama_context * ctx_llama, const media_chunk & media
         llama_pos new_n_past = *n_past;
         const auto * chunk = static_cast<const mtmd_input_chunk *>(mediachunk.mtmd_chunk);
         int32_t result;
-        if (kcpp_uses_dflash_media(ctx_llama) && mtmd_input_chunk_get_type(chunk) != MTMD_INPUT_CHUNK_TYPE_TEXT) {
-            result = mtmd_encode_chunk(mtmd_ctx, chunk);
-            if (result == 0) {
-                llama_memory_seq_rm(llama_get_memory(draft_ctx), 0, *n_past, -1);
-                // Consume each target tap before decoding the next microbatch overwrites it.
-                const int32_t batch_size = std::min(n_batch, (int32_t) llama_n_ubatch(ctx_llama));
-                result = mtmd_helper_decode_image_chunk(mtmd_ctx, ctx_llama, chunk, mtmd_get_output_embd(mtmd_ctx),
-                    *n_past, 0, batch_size, &new_n_past, kcpp_process_dflash_media, ctx_llama);
+        if(kcpp_speculative_media_enabled() && mtmd_input_chunk_get_type(chunk) == MTMD_INPUT_CHUNK_TYPE_TEXT)
+        {
+            // MTMD also emits text chunks containing image boundary tokens.
+            // Synchronize each batch before its target features are overwritten.
+            size_t n_tokens = 0;
+            const llama_token * tokens = mtmd_input_chunk_get_tokens_text(chunk, &n_tokens);
+            result = 0;
+            const size_t batch_cap = (size_t) std::max(1, n_batch);
+            for(size_t offset = 0; offset < n_tokens; offset += batch_cap)
+            {
+                const size_t count = std::min(batch_cap, n_tokens - offset);
+                common_batch batch(ctx_llama);
+                for(size_t i = 0; i < count; ++i)
+                {
+                    batch.add(tokens[offset + i], new_n_past + (llama_pos) i, 0, false);
+                }
+                result = llama_process(ctx_llama, LLAMA_PROCESS_TYPE_DECODE, batch.get());
+                if(result != 0)
+                {
+                    break;
+                }
+                if(!common_speculative_process(draft_spec, batch))
+                {
+                    result = 1;
+                    break;
+                }
+                new_n_past += (llama_pos) count;
             }
-        } else {
+        }
+        else if(kcpp_speculative_media_enabled())
+        {
+            result = mtmd_encode_chunk(mtmd_ctx, chunk);
+            if(result == 0)
+            {
+                result = mtmd_helper_decode_image_chunk(mtmd_ctx, ctx_llama, chunk,
+                    mtmd_get_output_embd(mtmd_ctx), *n_past, 0, n_batch, &new_n_past,
+                    kcpp_process_media_speculative, ctx_llama);
+            }
+        }
+        else
+        {
             result = mtmd_helper_eval_chunk_single(mtmd_ctx, ctx_llama, chunk,
                 *n_past, 0, n_batch, false, &new_n_past);
         }
@@ -3905,12 +3931,12 @@ ModelLoadResult gpttype_load_model(const load_model_inputs inputs, FileFormat in
         rnn_lifeboat_slot_idx = -1;
         rnn_lifeboat_hard_reserved = false;
 
-        //if RNN model AND shifting and fastforward is on, enable smartcache
-        if((llama_model_is_recurrent(llamamodel) || llama_model_is_hybrid(llamamodel)) && kcpp_data->use_fastforward && kcpp_data->use_contextshift)
+        // Honor the requested shifting flag for automatic checkpoints even when SWA disables runtime shifting.
+        if((llama_model_is_recurrent(llamamodel) || llama_model_is_hybrid(llamamodel)) && kcpp_data->use_fastforward && inputs.use_contextshift)
         {
             if(savestate_limit>0)
             {
-                printf("RNN or Hybrid model with FF and shifting flags enabled - SmartCache will be enabled with extra slots. Disable CtxShift if you do not want this.\n",savestate_limit);
+                printf("RNN or Hybrid model with Fast Forwarding and Context Shifting requested. SmartCache will be enabled with extra slots. Disable CtxShift to opt out of automatic SmartCache.\n");
                 kcpp_data->smartcache = true;
                 savestate_limit += 1;
                 rnn_reusable_slot_idx = savestate_limit - 1;
@@ -4050,7 +4076,7 @@ ModelLoadResult gpttype_load_model(const load_model_inputs inputs, FileFormat in
 
         if((draftmodel_filename != "" || inputs.use_mtp) && file_format==FileFormat::GGUF_GENERIC)
         {
-            if(mtmd_ctx!=nullptr && llamamodel->arch != LLM_ARCH_SENSENOVA_LOOP)
+            if(mtmd_ctx!=nullptr)
             {
                 printf("Warning: Speculative decoding and MTP may not work well with multimodal projectors!\n");
             }
@@ -7427,7 +7453,7 @@ static bool smartcache_prefix_compatible(const std::vector<gpt_vocab::id> & a, c
     return true;
 }
 
-static int get_nearby_compatible_smartcache_slot()
+static int get_nearby_compatible_smartcache_slot(bool earlier_only = false)
 {
     int best_slot = -1;
     size_t best_size = (size_t)-1;
@@ -7444,6 +7470,10 @@ static int get_nearby_compatible_smartcache_slot()
             continue;
         }
         const size_t slot_size = slot_tokens.size();
+        if(earlier_only && slot_size > currctxsize)
+        {
+            continue;
+        }
         const size_t distance = slot_size > currctxsize ? slot_size - currctxsize : currctxsize - slot_size;
         if(distance > smartcache_snapshot_min_spacing)
         {
@@ -7503,7 +7533,7 @@ int smartcache_quick_snapshot(int specific_slot = -1)
     }
 }
 
-static bool smartcache_switch_slot(int slot)
+static bool smartcache_switch_slot(int slot, bool is_recurrent = false)
 {
     if(!smartcache_slot_usable(slot))
     {
@@ -7511,7 +7541,12 @@ static bool smartcache_switch_slot(int slot)
     }
     if(current_context_tokens.size() > 32)
     {
-        const int identical_slot = get_identical_existing_slot();
+        int identical_slot = get_identical_existing_slot();
+        if(identical_slot < 0 && is_recurrent)
+        {
+            // A nearby earlier prefix already preserves this branch for replay.
+            identical_slot = get_nearby_compatible_smartcache_slot(true);
+        }
         if(identical_slot >= 0)
         {
             touch_slot(identical_slot);
@@ -8068,6 +8103,10 @@ generation_outputs gpttype_generate(const generation_inputs inputs)
                 int bestslot = -1;
                 int bestlen = 0;
                 int identical_slot = get_identical_existing_slot(); //see if the slot already exists
+                if(identical_slot < 0)
+                {
+                    identical_slot = get_nearby_compatible_smartcache_slot(true);
+                }
                 // printf("\n\nEMBD_INPUT: %d\n",embd_inp.size());
                 // for(int x=0;x<embd_inp.size();++x)
                 // {
@@ -8098,7 +8137,7 @@ generation_outputs gpttype_generate(const generation_inputs inputs)
                 }
                 if(bestslot!=-1) //found a good slot to load
                 {
-                    if(smartcache_switch_slot(bestslot) && !is_quiet)
+                    if(smartcache_switch_slot(bestslot, true) && !is_quiet)
                     {
                         printf("\n[SmartCache RNN Match of %d tokens restored from slot %d]\n",bestlen,bestslot);
                     }
@@ -8119,7 +8158,7 @@ generation_outputs gpttype_generate(const generation_inputs inputs)
                         {
                             if(!is_quiet)
                             {
-                                printf("\n[SmartCache RNN No Match, Already saved in slot %d]\n",identical_slot);
+                                printf("\n[SmartCache RNN No Match, Context covered by slot %d]\n",identical_slot);
                             }
                             touch_slot(identical_slot);
                         }
@@ -8500,10 +8539,13 @@ generation_outputs gpttype_generate(const generation_inputs inputs)
                     }
                     guidance_n_past += 1;
                 }
-                if(embd.size()!=1 || draft_ctx==nullptr || draft_spec==nullptr || remaining_tokens<=1 || grammar!=nullptr || startedsampling==false) //for large batch, or if no draft model, PP/TG as usual
+                // An exact cache hit skips prefill, so DSpark needs a fresh anchor from a normal decode.
+                const bool dspark_needs_anchor = draft_spec_type_active == COMMON_SPECULATIVE_TYPE_DRAFT_DSPARK && !firstdecodedone;
+                if(embd.size()!=1 || draft_ctx==nullptr || draft_spec==nullptr || remaining_tokens<=1 ||
+                    grammar!=nullptr || !startedsampling || dspark_needs_anchor)
                 {
                     draft_used = false;
-                    // DFlash consumes target layer inputs during prefill. Only the last token needs LM-head logits.
+                    // DFlash reads the target features during prefill and needs only the last logits.
                     const bool all_logits = draft_is_mtp && draft_spec_type_active != COMMON_SPECULATIVE_TYPE_DRAFT_DFLASH;
                     kcpp_embd_batch batch = kcpp_embd_batch(embd, n_past, use_mrope, all_logits);
                     int32_t decode_status = -1;
@@ -8577,9 +8619,9 @@ generation_outputs gpttype_generate(const generation_inputs inputs)
                     }
 
                 } else { //individual tokens AND speculative is used (generation)
-                    draft_used = true;
                     draft_results = speculative_decoding_eval_chunk(llama_ctx_v4, embd, n_past);
                     evalres = draft_results.draft_success;
+                    draft_used = evalres && draft_results.drafted_amount > 0;
                     if(debugmode==1 && !is_quiet)
                     {
                         if(!evalres)
@@ -9174,14 +9216,23 @@ generation_outputs gpttype_generate(const generation_inputs inputs)
                         }
                         if(curr_media_index < (int) media_objects.size())
                         {
+                            // Synchronize media text with supported speculative backends.
                             if(include_media_header && introsize>0)
                             {
                                 //added at the start of everything
                                 kcpp_embd_batch batch = kcpp_embd_batch(media_intro, n_past, use_mrope, false);
-                                auto evr = kcpp_decode_media_text(llama_ctx_v4, batch.batch);
+                                auto evr = kcpp_speculative_media_enabled() ? kcpp_decode_main_and_spec(llama_ctx_v4, batch.batch) : llama_decode(llama_ctx_v4, batch.batch);
                                 if(evr!=0)
                                 {
                                     printf("\nError when appending media intro: %d\n",evr);
+                                    media_composite_image_signature = ""; // Force media reevaluation after a partial decode.
+                                    output.text = nullptr;
+                                    output.status = 0;
+                                    output.prompt_tokens = output.completion_tokens = 0;
+                                    last_stop_reason = stop_reason::ERROR_ENCOUNTERED;
+                                    output.stopreason = last_stop_reason;
+                                    generation_finished = true;
+                                    return output;
                                 }
                                 else
                                 {
@@ -9195,10 +9246,18 @@ generation_outputs gpttype_generate(const generation_inputs inputs)
                             if (start_size > 0) {
                                 //add a separator between each image
                                 kcpp_embd_batch batch = kcpp_embd_batch(media_objects[curr_media_index].chunk_start_seq, n_past, use_mrope, false);
-                                auto evr = kcpp_decode_media_text(llama_ctx_v4, batch.batch);
+                                auto evr = kcpp_speculative_media_enabled() ? kcpp_decode_main_and_spec(llama_ctx_v4, batch.batch) : llama_decode(llama_ctx_v4, batch.batch);
                                 if(evr!=0)
                                 {
                                     printf("\nError when appending media separator: %d\n",evr);
+                                    media_composite_image_signature = ""; // Force media reevaluation after a partial decode.
+                                    output.text = nullptr;
+                                    output.status = 0;
+                                    output.prompt_tokens = output.completion_tokens = 0;
+                                    last_stop_reason = stop_reason::ERROR_ENCOUNTERED;
+                                    output.stopreason = last_stop_reason;
+                                    generation_finished = true;
+                                    return output;
                                 }
                                 else
                                 {
@@ -9235,10 +9294,18 @@ generation_outputs gpttype_generate(const generation_inputs inputs)
                             if (end_size > 0) {
                                 //add a separator between each image
                                 kcpp_embd_batch batch = kcpp_embd_batch(media_objects[curr_media_index].chunk_end_seq, n_past, use_mrope, false);
-                                auto evr = kcpp_decode_media_text(llama_ctx_v4, batch.batch);
+                                auto evr = kcpp_speculative_media_enabled() ? kcpp_decode_main_and_spec(llama_ctx_v4, batch.batch) : llama_decode(llama_ctx_v4, batch.batch);
                                 if(evr!=0)
                                 {
                                     printf("\nError when appending media separator: %d\n",evr);
+                                    media_composite_image_signature = ""; // Force media reevaluation after a partial decode.
+                                    output.text = nullptr;
+                                    output.status = 0;
+                                    output.prompt_tokens = output.completion_tokens = 0;
+                                    last_stop_reason = stop_reason::ERROR_ENCOUNTERED;
+                                    output.stopreason = last_stop_reason;
+                                    generation_finished = true;
+                                    return output;
                                 }
                                 else
                                 {
@@ -9252,10 +9319,18 @@ generation_outputs gpttype_generate(const generation_inputs inputs)
                         {
                             //added after all media but before prompt
                             kcpp_embd_batch batch = kcpp_embd_batch(media_outro, n_past, use_mrope, false);
-                            auto evr = kcpp_decode_media_text(llama_ctx_v4, batch.batch);
+                            auto evr = kcpp_speculative_media_enabled() ? kcpp_decode_main_and_spec(llama_ctx_v4, batch.batch) : llama_decode(llama_ctx_v4, batch.batch);
                             if(evr!=0)
                             {
                                 printf("\nError when appending media outro: %d\n",evr);
+                                media_composite_image_signature = ""; // Force media reevaluation after a partial decode.
+                                output.text = nullptr;
+                                output.status = 0;
+                                output.prompt_tokens = output.completion_tokens = 0;
+                                last_stop_reason = stop_reason::ERROR_ENCOUNTERED;
+                                output.stopreason = last_stop_reason;
+                                generation_finished = true;
+                                return output;
                             }
                             else
                             {

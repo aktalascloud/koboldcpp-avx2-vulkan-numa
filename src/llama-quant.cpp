@@ -235,7 +235,7 @@ static void llama_tensor_dequantize_impl(ggml_type type,
     const int nthread
 ) {
     const ggml_type_traits * qtype = ggml_get_type_traits(type);
-    if (ggml_is_quantized(type) || type == GGML_TYPE_F8_E4M3) {
+    if (ggml_is_quantized(type) || ggml_needs_scale(type)) {
         if (qtype->to_float == nullptr) {
             throw std::runtime_error(format("type %s unsupported for integer quantization: no dequantization available", ggml_type_name(type)));
         }
@@ -246,7 +246,7 @@ static void llama_tensor_dequantize_impl(ggml_type type,
     if (nthread < 2) {
         if (type == GGML_TYPE_F16) { ggml_fp16_to_fp32_row((const ggml_fp16_t *)data, f32_output, nelements); }
         else if (type == GGML_TYPE_BF16) { ggml_bf16_to_fp32_row((const ggml_bf16_t *)data, f32_output, nelements); }
-        else if (ggml_is_quantized(type) || type == GGML_TYPE_F8_E4M3) { qtype->to_float(data, f32_output, nelements); }
+        else if (ggml_is_quantized(type) || ggml_needs_scale(type)) { qtype->to_float(data, f32_output, nelements); }
         else { GGML_ABORT("fatal error"); }
 
         return;
@@ -285,13 +285,6 @@ static void llama_tensor_dequantize_impl(ggml_type type,
 }
 
 // do we allow this tensor to be quantized?
-// The fused residual routers and SSM convolution read F32 weights.
-static bool sensenova_requires_f32(llm_arch arch, const ggml_tensor * tensor) {
-    if (arch != LLM_ARCH_SENSENOVA_LOOP) { return false; }
-    const std::string name = ggml_get_name(tensor);
-    return name.find("mhc_") != std::string::npos || name.find("ssm_conv1d") != std::string::npos;
-}
-
 static bool tensor_allows_quantization(const llama_model_quantize_params * params, llm_arch arch, const ggml_tensor * tensor) {
     if (params->only_copy) { return false; }
 
@@ -3414,18 +3407,18 @@ static void llama_model_quantize_impl(const std::string & fname_inp, const std::
 
         metadata[i].allows_quantization = tensor_allows_quantization(params, model->arch, tensor);
 
-        if (!params->only_copy && sensenova_requires_f32(model->arch, tensor)) {
-            metadata[i].target_type = GGML_TYPE_F32;
-        } else if (metadata[i].allows_quantization) {
-            metadata[i].target_type = llama_tensor_get_type(qs, params, tensor, default_type, metadata[i]);
-        } else {
-            metadata[i].target_type = tensor->type;
-        }
+        if (metadata[i].allows_quantization) { metadata[i].target_type = llama_tensor_get_type(qs, params, tensor, default_type, metadata[i]); }
+        else { metadata[i].target_type = tensor->type; }
 
         if (metadata[i].allows_quantization && unused_kv_tensors.count(metadata[i].name)) {
             metadata[i].target_type = tensor_type_fallback(qs, tensor, GGML_TYPE_Q4_0);
             LLAMA_LOG_INFO("%s: unused tensor (%s shares an earlier layer's kv cache) - converting to %s\n",
                 __func__, metadata[i].name.c_str(), ggml_type_name(metadata[i].target_type));
+        }
+
+        if (metadata[i].target_type != tensor->type && ggml_needs_scale(metadata[i].target_type)) {
+            throw std::runtime_error(format("cannot quantize %s to %s: this type needs a weight scale that llama-quantize does not compute",
+                metadata[i].name.c_str(), ggml_type_name(metadata[i].target_type)));
         }
 
         metadata[i].requires_imatrix = tensor_requires_imatrix(tensor->name, metadata[i].target_type, ftype);
@@ -3527,13 +3520,8 @@ static void llama_model_quantize_impl(const std::string & fname_inp, const std::
             // Build tensor type map from --tensor-type + embedding + output flags
             std::unordered_map<std::string, ggml_type> locked_tensors;
             for (size_t i = 0; i < tensors.size(); ++i) {
-                const auto * tensor = tensors[i]->tensor;
-                const char * name = ggml_get_name(tensor);
-                if (sensenova_requires_f32(model->arch, tensor)) {
-                    locked_tensors[name] = GGML_TYPE_F32;
-                    continue;
-                }
                 if (!metadata[i].allows_quantization) { continue; }
+                const char * name = ggml_get_name(tensors[i]->tensor);
                 ggml_type locked = tensor_type_override_for(qs, name);
                 if (metadata[i].category == TENSOR_CATEGORY_TOKEN_EMBD) {
                     const bool named = locked != GGML_TYPE_COUNT && std::strcmp(name, "per_layer_token_embd.weight") == 0;
