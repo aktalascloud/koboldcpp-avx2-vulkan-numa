@@ -1,5 +1,5 @@
 diff --git a/ggml/src/ggml-cpu/ggml-cpu.c b/ggml/src/ggml-cpu/ggml-cpu.c
-index f378b6f6e..73f808da3 100644
+index ef067c07c..a4b6a99e7 100644
 --- a/ggml/src/ggml-cpu/ggml-cpu.c
 +++ b/ggml/src/ggml-cpu/ggml-cpu.c
 @@ -1625,6 +1625,20 @@ static void ggml_compute_forward_mul_mat_id_one_chunk(

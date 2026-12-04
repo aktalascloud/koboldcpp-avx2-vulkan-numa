@@ -1,8 +1,8 @@
 diff --git a/ggml/src/ggml-vulkan/ggml-vulkan.cpp b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
-index c3007c7a4..7723c7acb 100644
+index 66a694344..888ad50ce 100644
 --- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
 +++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
-@@ -1299,6 +1299,21 @@ static vk_fa_tuning_params get_fa_tuning_params_scalar(const vk_device& device,
+@@ -1351,6 +1351,21 @@ static vk_fa_tuning_params get_fa_tuning_params_scalar(const vk_device& device,
          result.block_rows = std::min(result.block_rows, 8u);
      }
  

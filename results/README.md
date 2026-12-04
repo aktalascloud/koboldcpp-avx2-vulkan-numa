@@ -1,5 +1,7 @@
 # Validation records
 
+[December 4 upstream and engine review](mainstream-2026-12-04.md) · [Build and startup receipt](startup-b3facf23.json)
+
 [December 2 upstream and engine review](mainstream-2026-12-02.md) · [Build and startup receipt](startup-2aa4c5e2.json)
 
 [November 28 upstream and engine review](mainstream-2026-11-28.md) · [Build and startup receipt](startup-dce636bd.json)

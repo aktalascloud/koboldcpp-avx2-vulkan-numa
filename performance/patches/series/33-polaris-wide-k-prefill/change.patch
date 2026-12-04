@@ -1,8 +1,8 @@
 diff --git a/ggml/src/ggml-vulkan/ggml-vulkan.cpp b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
-index 3cbb7cd02..2fe440b09 100644
+index f7c29f564..55978b89e 100644
 --- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
 +++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
-@@ -3091,6 +3091,19 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
+@@ -3143,6 +3143,19 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
                                     const std::string& name, size_t len, const void* data, uint32_t pc_size, uint32_t pc,
                                     uint32_t rsgs = 0) {
              auto tc = filter_tc(tc_base, key.type_a, key.mul_mat_id);
@@ -22,7 +22,7 @@ index 3cbb7cd02..2fe440b09 100644
              if (!tc.empty()) {
                  spec_fn_t qs = [&, type_a=key.type_a](const std::vector<uint32_t>& wt, bool a) { return ggml_vk_mul_mm_spec_quant(wt, a, (uint32_t)type_a); };
                  create_mm_pipelines(key, tc, name, len, data, pc_size, pc, qs, false, rsgs > 0, rsgs);
-@@ -3377,7 +3390,8 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
+@@ -3429,7 +3442,8 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
              return 0;
          };
      } else {
@@ -32,7 +32,7 @@ index 3cbb7cd02..2fe440b09 100644
                                            const std::vector<vk_matmul_pipeline_pair>& configs) -> uint32_t {
              if (configs.size() <= 1) return 0;
              for (uint32_t i = 0; i < configs.size(); ++i) {
-@@ -3388,6 +3402,12 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
+@@ -3440,6 +3454,12 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
              if (last == 0 || m <= 32 || n <= 32) return 0;
              if (last == 1) return 1;
              if (m <= 64 || n <= 64) return 1;

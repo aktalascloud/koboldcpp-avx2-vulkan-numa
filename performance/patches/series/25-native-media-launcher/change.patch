@@ -1,5 +1,5 @@
 diff --git a/koboldcpp.py b/koboldcpp.py
-index 837c8cc7c..32b38996a 100644
+index 1d066c4ea..238792649 100644
 --- a/koboldcpp.py
 +++ b/koboldcpp.py
 @@ -10164,6 +10164,26 @@ def show_gui():

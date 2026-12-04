@@ -1,6 +1,6 @@
 # Native patch stack
 
-Apply in numeric order to `40b254dfaf88484ed14b9815abbcaec7b8694327`. [Index and SHA-256](index.json).
+Apply in numeric order to `beb653ca59006db56b9749fe1b8c9f66f1d0851f`. [Index and SHA-256](index.json).
 
 - [Polaris Vulkan queue initialization](01-polaris-queue/README.md)
 - [Vulkan batched submissions](02-vulkan-batched-submits/README.md)
@@ -76,3 +76,4 @@ Apply in numeric order to `40b254dfaf88484ed14b9815abbcaec7b8694327`. [Index and
 - [Decode Q8_0 in eight-value AVX2 groups](72-haswell-q8-0-decode/README.md)
 - [Embed Vulkan modules with lower compiler memory use on MinGW](73-mingw-shader-literals/README.md)
 - [DFlash prefill and Vulkan top-one](74-sensenova-dflash-prefill-top1/README.md)
+- [Key RPC allocation sizes by tensor layout](75-rpc-allocation-layout/README.md)

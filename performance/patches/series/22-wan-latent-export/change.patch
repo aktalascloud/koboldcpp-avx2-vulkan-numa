@@ -1,5 +1,5 @@
 diff --git a/koboldcpp.py b/koboldcpp.py
-index 5b244ff72..837c8cc7c 100644
+index 9dd610c3d..1d066c4ea 100644
 --- a/koboldcpp.py
 +++ b/koboldcpp.py
 @@ -9556,6 +9556,9 @@ Change Mode<br>

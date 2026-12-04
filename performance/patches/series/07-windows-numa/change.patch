@@ -1,5 +1,5 @@
 diff --git a/ggml/src/ggml-cpu/ggml-cpu.c b/ggml/src/ggml-cpu/ggml-cpu.c
-index 73f808da3..20ce78ba1 100644
+index a4b6a99e7..33ba7f4e7 100644
 --- a/ggml/src/ggml-cpu/ggml-cpu.c
 +++ b/ggml/src/ggml-cpu/ggml-cpu.c
 @@ -3225,11 +3225,147 @@ static void clear_numa_thread_affinity(void) {
@@ -204,7 +204,7 @@ index 73f808da3..20ce78ba1 100644
  #endif
  
 diff --git a/koboldcpp.py b/koboldcpp.py
-index 6788349cc..86aab8336 100644
+index 830bc94cf..0e955df9c 100644
 --- a/koboldcpp.py
 +++ b/koboldcpp.py
 @@ -920,6 +920,18 @@ def restore_stdout():

@@ -1,5 +1,5 @@
 diff --git a/ggml/src/ggml-cpu/ops.cpp b/ggml/src/ggml-cpu/ops.cpp
-index fadabdbcd..890ec8042 100644
+index 2af040ea0..4b0cad20e 100644
 --- a/ggml/src/ggml-cpu/ops.cpp
 +++ b/ggml/src/ggml-cpu/ops.cpp
 @@ -5178,6 +5178,15 @@ static void ggml_compute_forward_scale_f32(
