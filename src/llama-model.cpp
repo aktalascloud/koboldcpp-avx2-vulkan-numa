@@ -58,6 +58,7 @@
 #include "models/chameleon.cpp"
 #include "models/chatglm.cpp"
 #include "models/clef.cpp"
+#include "models/clef-omni.cpp"
 #include "models/clover-moe.cpp"
 #include "models/codeshell.cpp"
 #include "models/cogvlm.cpp"
@@ -83,6 +84,7 @@
 #include "models/eagle3.cpp"
 #include "models/ernie4-5-moe.cpp"
 #include "models/ernie4-5.cpp"
+#include "models/ergo.cpp"
 #include "models/eurobert.cpp"
 #include "models/exaone-moe.cpp"
 #include "models/exaone.cpp"
@@ -550,6 +552,8 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_hrm_text(params);
         case LLM_ARCH_BEAM:
             return new llama_model_beam(params);
+        case LLM_ARCH_ERGO:
+            return new llama_model_ergo(params);
         case LLM_ARCH_LIMITE:
             return new llama_model_limite(params);
         case LLM_ARCH_COGVLM:
@@ -564,6 +568,8 @@ static llama_model * llama_model_mapping(llm_arch arch, const llama_model_params
             return new llama_model_qwen35moe(params);
         case LLM_ARCH_CLEF:
             return new llama_model_clef(params);
+        case LLM_ARCH_CLEF_OMNI:
+            return new llama_model_clef_omni(params);
         case LLM_ARCH_VLLM_DECISION2:
             return new llama_model_vllm_decision2(params);
         case LLM_ARCH_CLOVER_MOE:
@@ -3235,6 +3241,7 @@ llama_memory_i * llama_model::create_memory(const llama_memory_params & params, 
         case LLM_ARCH_LLADA_MOE:
         case LLM_ARCH_RND1:
         case LLM_ARCH_CLEF:
+        case LLM_ARCH_CLEF_OMNI:
         case LLM_ARCH_KOKORO:
         case LLM_ARCH_TINY_VOCA:
             {
@@ -4051,6 +4058,7 @@ llama_rope_type llama_model_rope_type(const llama_model * model) {
         case LLM_ARCH_ZONOS3:
         case LLM_ARCH_LIMITE:
         case LLM_ARCH_TINY_VOCA:
+        case LLM_ARCH_ERGO:
             return LLAMA_ROPE_TYPE_NORM;
         case LLM_ARCH_BAILINGMOE3:
             // VL files carry mrope sections; text-only files keep NORM rope
@@ -4168,6 +4176,7 @@ llama_rope_type llama_model_rope_type(const llama_model * model) {
         case LLM_ARCH_QWEN35:
         case LLM_ARCH_QWEN35MOE:
         case LLM_ARCH_CLEF:
+        case LLM_ARCH_CLEF_OMNI:
         case LLM_ARCH_QWEN4EXP:
         case LLM_ARCH_QWEN3TTS:
             return LLAMA_ROPE_TYPE_IMROPE;

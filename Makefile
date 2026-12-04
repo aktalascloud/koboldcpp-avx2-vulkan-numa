@@ -962,7 +962,7 @@ else
 install: default
 	$(INSTALL) -d "$(DESTDIR)$(PREFIX)/bin" "$(DESTDIR)$(PREFIX)/share/koboldcpp/embd_res" "$(DESTDIR)$(PREFIX)/share/koboldcpp/kcpp_adapters" "$(DESTDIR)$(PREFIX)/share/koboldcpp/kcpp_src"
 	$(INSTALL) -m 755 koboldcpp.py "$(DESTDIR)$(PREFIX)/share/koboldcpp/koboldcpp.py"
-	$(INSTALL) -m 644 kcpp_agent.py "$(DESTDIR)$(PREFIX)/share/koboldcpp/kcpp_agent.py"
+	$(INSTALL) -m 755 kcpp_agent.py "$(DESTDIR)$(PREFIX)/share/koboldcpp/kcpp_agent.py"
 	$(INSTALL) -m 644 kcpp_src/json_to_gbnf.py "$(DESTDIR)$(PREFIX)/share/koboldcpp/kcpp_src/json_to_gbnf.py"
 	$(INSTALL) -m 644 embd_res/* "$(DESTDIR)$(PREFIX)/share/koboldcpp/embd_res/"
 	$(INSTALL) -m 644 kcpp_adapters/* "$(DESTDIR)$(PREFIX)/share/koboldcpp/kcpp_adapters/"
@@ -974,6 +974,7 @@ install: default
 		if [ -f "$$lib" ]; then $(INSTALL) -m 755 "$$lib" "$(DESTDIR)$(PREFIX)/share/koboldcpp/$$lib" || exit 1; fi; \
 	done
 	ln -sf ../share/koboldcpp/koboldcpp.py "$(DESTDIR)$(PREFIX)/bin/koboldcpp"
+	ln -sf ../share/koboldcpp/kcpp_agent.py "$(DESTDIR)$(PREFIX)/bin/kcpp_agent"
 endif
 
 # useful tools
@@ -1176,8 +1177,12 @@ koboldcpp_default_backend: $(KOBOLDCPP_DEFAULT_VARIANT_OBJS)
 	$(DLLTOOL) -d $(KCPP_BACKEND_DEF) -D $(KCPP_BACKEND_ROUTE_DLL) -l $(KCPP_BACKEND_IMPORT_LIB)
 	rm -f $(KCPP_BACKEND_DEF)
 
+# Share the Audio.cpp path prefix across its object arguments. With -l: the
+# linker looks for the exact object filename under its -L search paths.
+KCPP_COMMON_LINK_INPUTS = $(patsubst otherarch/audiocpp/upstream/%,-l:%,$(KOBOLDCPP_HIGHLEVEL_OBJS))
+
 koboldcpp_common: koboldcpp_default_backend $(KOBOLDCPP_HIGHLEVEL_OBJS)
-	$(CXX) $(CXXFLAGS) $(KOBOLDCPP_HIGHLEVEL_OBJS) $(KCPP_BACKEND_IMPORT_LIB) -shared -o koboldcpp_common.dll $(LDFLAGS)
+	$(CXX) -Lotherarch/audiocpp/upstream $(CXXFLAGS) $(KCPP_COMMON_LINK_INPUTS) $(KCPP_BACKEND_IMPORT_LIB) -shared -o koboldcpp_common.dll $(LDFLAGS)
 
 KCPP_VARIANT_BUILD = $(CXX) $(CXXFLAGS) $^ -shared $(KCPP_VARIANT_EXPORT_FLAGS) -o $@.dll $(LDFLAGS)
 KCPP_VULKAN_VARIANT_BUILD = $(CXX) $(CXXFLAGS) $^ $(KCPP_VULKAN_SHADER_LINK) $(VULKAN_LIB) -shared $(KCPP_VARIANT_EXPORT_FLAGS) -o $@.dll $(LDFLAGS)
