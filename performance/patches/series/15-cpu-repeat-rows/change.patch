@@ -1,5 +1,5 @@
 diff --git a/ggml/src/ggml-cpu/ggml-cpu-impl.h b/ggml/src/ggml-cpu/ggml-cpu-impl.h
-index 590215b8c..e5bb99c03 100644
+index 35aa0c3cf..615629445 100644
 --- a/ggml/src/ggml-cpu/ggml-cpu-impl.h
 +++ b/ggml/src/ggml-cpu/ggml-cpu-impl.h
 @@ -534,6 +534,15 @@ static __m256 __lasx_xvreplfr2vr_s(const float val) {
@@ -34,7 +34,7 @@ index 33ba7f4e7..72da25490 100644
          case GGML_OP_LEAKY_RELU:
          case GGML_OP_SLEEP:
 diff --git a/ggml/src/ggml-cpu/ops.cpp b/ggml/src/ggml-cpu/ops.cpp
-index e8a2cfd86..7f56c35ea 100644
+index d960e94c4..efe49cff8 100644
 --- a/ggml/src/ggml-cpu/ops.cpp
 +++ b/ggml/src/ggml-cpu/ops.cpp
 @@ -1731,12 +1731,31 @@ static void ggml_compute_forward_repeat_f32(

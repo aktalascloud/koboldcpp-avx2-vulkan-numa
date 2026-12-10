@@ -1,8 +1,8 @@
 diff --git a/ggml/src/ggml-cpu/llamafile/sgemm.cpp b/ggml/src/ggml-cpu/llamafile/sgemm.cpp
-index 5ddb850fa..f522046e8 100644
+index 256ffa451..32d6a7ab7 100644
 --- a/ggml/src/ggml-cpu/llamafile/sgemm.cpp
 +++ b/ggml/src/ggml-cpu/llamafile/sgemm.cpp
-@@ -2073,42 +2073,80 @@ class tinyBLAS_Q0_AVX {
+@@ -2079,42 +2079,80 @@ class tinyBLAS_Q0_AVX {
              int64_t ii = m0 + job / xtiles * 4;
              int64_t jj = n0 + job % xtiles * RN;
              __m256 Cv[RN][4] = {};

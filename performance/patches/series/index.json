@@ -1,27 +1,27 @@
 {
-  "upstream": "beb653ca59006db56b9749fe1b8c9f66f1d0851f",
-  "tree": "56c1baee97f493d4fea8c40d2c7b29c4ce22a096",
-  "snapshot_sha256": "3effdfd1d54ecfd185517afd89c4d68a49d1c54a201ee0351503be7ce0484e92",
+  "upstream": "bc74893ef2ea394273bdc0a43bb4368a85d13151",
+  "tree": "057be75da9a644a03a4bf488087e19cfa19e8b2a",
+  "snapshot_sha256": "747406a68b33126d425a4d6376cf15880b876712da7e93d8ddb16106c6f46fc5",
   "patches": [
     {
       "path": "01-polaris-queue/change.patch",
       "title": "Polaris Vulkan queue initialization",
       "source": "https://github.com/andrewdhannah/vulkan-polaris-llama",
-      "sha256": "47e47b5e7d3a16e50fd9d4b9dd9c6d03d7f5d18e4afc813b15a69f3d5311941a",
+      "sha256": "407629f44e1ca5a12174ec12248676de92f2a4499aa5c614e571606641ed8366",
       "description_sha256": "8b81b44a543ece845791dc089c1ed347fa776fcb3f5637fa541cf6eeb05dc0e8"
     },
     {
       "path": "02-vulkan-batched-submits/change.patch",
       "title": "Vulkan batched submissions",
       "source": "https://github.com/MohammadR3za/HybridMoE",
-      "sha256": "8222043a20411de7b46b6c7f5162df29c639b5d04e42b1c171d1d7be9a525da4",
+      "sha256": "de4eccab64fcb2ad2bc890b4ea2463bf28b9bef91c9426081c0339c6587e0dbd",
       "description_sha256": "8056ceba8c4f3d61d7495024eac43a0728f3c6512f541892a1fc73569b8a1b39"
     },
     {
       "path": "03-polaris-tile64/change.patch",
       "title": "Polaris scalar FP32 64×64 tile",
       "source": "https://github.com/lakitu12/vkblas",
-      "sha256": "da24c786a37c4098741afec701cbda3907cfff1fdd9c8fa8141d1ef3b60f5453",
+      "sha256": "3ca1479a16e717603394879315a0294921ece7b9137fece5ef04ffde528ae55b",
       "description_sha256": "9e0e90630b3b7a53305d8329f7a1fe5375aedce50ed513f9dd005eeb16a9568b"
     },
     {
@@ -42,21 +42,21 @@
       "path": "06-shader-worker-cap/change.patch",
       "title": "Cap shader compiler workers",
       "source": null,
-      "sha256": "bbb4256260a89793414ceb34d922e81a69f597dd05c3eda43443b1a14d7a97a5",
+      "sha256": "2ebfe63459c308778d19466de5f05dee9d885c63b221e7bc26d7c50eda3f95b0",
       "description_sha256": "77c8272650945eef4d30812e15bcc5a4b2bb21db5636a1fb1bead7275da6849b"
     },
     {
       "path": "07-windows-numa/change.patch",
       "title": "Windows NUMA affinity",
       "source": "https://github.com/ggml-org/llama.cpp/pull/6832",
-      "sha256": "360805d49f7a09253155970563cd3eb7575abe493d2bb217f8abb3c395af1c10",
+      "sha256": "ed9ca2dcad1e8ff78953d4ff5f6c7698fd0cfa14bcc82c4b01af8c008c48cc29",
       "description_sha256": "391aea618ec3aba9e2da2ab54ecaf1c2db0abcc2929699944caa0c80fe1ea31d"
     },
     {
       "path": "08-moe-prefill/change.patch",
       "title": "MoE prefill routing readback bypass",
       "source": "https://github.com/pauldmartinphd/llm-performance-engineering-notebook",
-      "sha256": "65c618849a4559fc4355b22fa30a67f7bd9389b2cef18c10365517832f8dad3b",
+      "sha256": "3d9f199397b0f7804c11f21ef41b77b9d7e3055cdc307013995f330705d05c28",
       "description_sha256": "40a207e359dfeed529ea9c86271bdc04e8422db5fc14f1d5bb4030b185f2ff4b"
     },
     {
@@ -70,28 +70,28 @@
       "path": "10-polaris-tile-variants/change.patch",
       "title": "Polaris scalar FP32 tile variants",
       "source": "https://github.com/lakitu12/vkblas",
-      "sha256": "aa5679da24d7fbfce87e7f0cd7cf5ec80e2374472997a712145f0e20205a1eaf",
+      "sha256": "cd42f31c76e0ae0374c45ea9e9aafb0bc1fe015cf62986feff88dc42df0a01af",
       "description_sha256": "7b9637f0ae3487ff397ad578b213ad4c44535746e1898d51ee6d41dab551819a"
     },
     {
       "path": "11-polaris-iq4-xs/change.patch",
       "title": "Polaris IQ4_XS matrix-vector geometry",
       "source": null,
-      "sha256": "d0ededbdedfbebf1101a930ddf12225979b485dabb4371aefdd977e8749303fc",
+      "sha256": "af4afb6d8adfca6be5aebc784c899e8087b23b25856ee13bdcca0b8e23dd1d02",
       "description_sha256": "25b41819e38eb62b695cb0fc6a8df333c18c39711ee65ef5a3369b25661995a4"
     },
     {
       "path": "12-native-build-date/change.patch",
       "title": "Native build date in the UI",
       "source": null,
-      "sha256": "0e176ac9b0b5a14a5005bf0bb5c434c118d0432aa75c10ffa104951a96a3ded8",
+      "sha256": "79d497a14f01e0efb6293a0cbcda04fdb96008a403539d7ecaf6fddf708af244",
       "description_sha256": "06ed85d33095d52f189b43ef6fd284f5c8adf16ab21dd65cc5c03d0fa8d3182d"
     },
     {
       "path": "13-gcn-lds/change.patch",
       "title": "GCN shared memory and driver gates",
       "source": "https://github.com/doteyeso-ops/rx580-vulkan-fa-lds",
-      "sha256": "b384a2275a80090855f641f6c4d70752b1fe9fff0225a04b5709c08628e019af",
+      "sha256": "9221599520dcc3663e54dfacbc2add24a7a61f58a8eb2acddf30bfe55d5596f7",
       "description_sha256": "9e9b8924c22c959d551d2b0f03c503948d3e0056103eb8948cad6057711b95ad"
     },
     {
@@ -105,7 +105,7 @@
       "path": "15-cpu-repeat-rows/change.patch",
       "title": "Parallel CPU F32 repeat rows",
       "source": "https://github.com/ikawrakow/ik_llama.cpp/pull/2757",
-      "sha256": "655884cd0ee1506e8dbc1c4b83fd06318597433da3142969445396a9ed79b6f6",
+      "sha256": "5e4b6262a32093965c7c27705e08fd05512cb97a830b036a5e7d5986ec430396",
       "description_sha256": "ecb81d9b98915a29183aabdc6d22161432138432e48316b74b642f595fcb2b56"
     },
     {
@@ -119,7 +119,7 @@
       "path": "17-video-jpeg95/change.patch",
       "title": "Video MJPEG quality 95",
       "source": null,
-      "sha256": "7c26fbf941a9afe82464160e8761e25d334e8e9e63b83fc7bf2f3a3fbe476588",
+      "sha256": "8f5556e135fd0d6da1b8a7670c0e42dc6a75758dc27fd0953c14bd65fab68221",
       "description_sha256": "d7d7b73b8c4e9bbe5a77d74bfa6135873cec5b73e412fc05b0391715207cfd14"
     },
     {
@@ -133,14 +133,14 @@
       "path": "19-polaris-conv-wg/change.patch",
       "title": "Optional Polaris convolution workgroup",
       "source": null,
-      "sha256": "57c49bab9ca313579f6ac955b2b88ec31cdb03135dca46914259f4fa570dda72",
+      "sha256": "97797e73769a0f9d9ea80af479c415cb57face3f5eb08393fb721183f6979dec",
       "description_sha256": "9c09b6f879fa32ff14c3b9f6427e90eebb2321a5a02c1f877e3c92c9cde6f25a"
     },
     {
       "path": "20-wan-split-vae/change.patch",
       "title": "Separate Wan encoder and decoder",
       "source": "https://github.com/advanced-lvl-up/Rx470-Vega10-Rx580-gfx803-gfx900-fix-AMD-GPU",
-      "sha256": "c698b3aa55d68be2b2453d8401843d4e1da2cf1992dabfd60503f50115963654",
+      "sha256": "35f7a1b14ef7ea67ebc7ec87ff55c60f184c67c8974b24bc88e7fe494bbe1ef2",
       "description_sha256": "b004010313e548a480a51dc7c792e4c6cd6eca5cbdabb3186c1cdc0f963e72a6"
     },
     {
@@ -154,7 +154,7 @@
       "path": "22-wan-latent-export/change.patch",
       "title": "Wan latent-only operation",
       "source": null,
-      "sha256": "effbaeae35b3ce524389b0538c12d8cf5c84a1c40f9ce2263d3b4961a8ee4845",
+      "sha256": "64f78d56cd352d799304ec80bd1216be74b22ec7f31bd4179300c936e78b4d30",
       "description_sha256": "c55a9e250c6a19123fb3e98cb82575fd8e99505252d914311dd44e8c89c9dc0b"
     },
     {
@@ -175,14 +175,14 @@
       "path": "25-native-media-launcher/change.patch",
       "title": "Native media launcher integration",
       "source": null,
-      "sha256": "8cebaff5a5c5b270921c43edd2285d41810bf50a04e3bfa3c0d57de5bd9947cc",
+      "sha256": "3578380e5b093bf91ff7cafe8bc9b3e750cf6c4e3769ae026e6d4ec6aa1ce8fb",
       "description_sha256": "c66352e58c3e6b034b7123a88dee5b8489c37eeecf3db187e057e68c5ea5ccd7"
     },
     {
       "path": "26-legacy-vulkan-readback/change.patch",
       "title": "Independent legacy Vulkan readback",
       "source": "https://github.com/LostRuins/koboldcpp/pull/2564",
-      "sha256": "a9fbd59106b9c828158d28a9bca4a03616109f3f4e692a093df43740d80dae38",
+      "sha256": "0bd2c232b7ee2461d5f1e5f179880671a15527d78172d6e332350a42d3ba6695",
       "description_sha256": "0577e0f724cfa64b12222116673f6603d04a2a2325b1b22857e11b330ba80b45"
     },
     {
@@ -196,7 +196,7 @@
       "path": "28-moss-ffn-views/change.patch",
       "title": "MOSS FFN views and Polaris SCALE",
       "source": "https://github.com/LostRuins/koboldcpp/pull/2576",
-      "sha256": "3dd9d5dd8fb49de8629396703a00e73cda9472575c26318e408f36052c7dad34",
+      "sha256": "7376bc731546c9f933fd0130b0acf610bf85a5bfde9a1b4a8682c266846550b7",
       "description_sha256": "7a1c25e6681f77ab512985e1d0526e817d9ae3b983d634518d75986f96281ea4"
     },
     {
@@ -217,7 +217,7 @@
       "path": "31-haswell-q8-gemm/change.patch",
       "title": "Haswell Q8_0 GEMM register pressure",
       "source": "https://github.com/ggml-org/llama.cpp/pull/31058",
-      "sha256": "3d2a2da36fba40095488f4a169bbe70672eac8d3cffd3fdfc1dcc5d3f5df1457",
+      "sha256": "e18600bf4eceec9d5f3af336c38ce68a8c94c4a4ea264d34380789a8d637fa6a",
       "description_sha256": "da757a121e7075e20887e4d0e637dcbe84c55ad5a059aa087de3a392a753a3d7"
     },
     {
@@ -231,14 +231,14 @@
       "path": "33-polaris-wide-k-prefill/change.patch",
       "title": "Polaris wide scalar Q4_K prefill",
       "source": "https://github.com/KessokuNet/infr/pull/12",
-      "sha256": "bd7c014d65666f98209b3c172042892ea1b263de3dc641b4b6cdb0545938b7cd",
+      "sha256": "50a5ade64c4fce462cff6c53acb91c92ff97eb8d6c7476b39c6f6880923cdbd2",
       "description_sha256": "33ea903f18e2d7f7742fcab14a2acd337c230ef36ef213d64713eee95a6f63d1"
     },
     {
       "path": "34-haswell-softmax-rows/change.patch",
       "title": "Spread CPU Softmax rows across heads and batches",
       "source": "https://github.com/ggml-org/llama.cpp/pull/30923",
-      "sha256": "9b6f09cb044da0cb5cfc35a33e44816e0a779ce67c1a0d816fed939106c6b782",
+      "sha256": "ff13b8666aa1741a9f84392a357a7f448c7cd15ed45fa3039589c59aa7a8c24a",
       "description_sha256": "918488571ec5c5ac173c6d6a120624dc687ebd8603bad23b24f2dde69db94259"
     },
     {
@@ -259,274 +259,260 @@
       "path": "37-vulkan-rms-row-stride/change.patch",
       "title": "Vulkan RMSNorm beyond the X workgroup limit",
       "source": "https://github.com/0xShug0/audio.cpp/pull/1120",
-      "sha256": "44529e2370d8032e750b5e0a6ae79593c563fc1e0c2eab6fa033e4399df1fd67",
+      "sha256": "8bf2356928e3db39d4d38f54e624452c0fc9eec85feb2e8f7d4258469d6c473d",
       "description_sha256": "1f0edd21a9b42ae0dd5e6f5e2f607588f087ac7eccade619a1dfa7b3e4d133ff"
     },
     {
-      "path": "38-buffer-split-view-tail/change.patch",
-      "title": "Keep view-only tails in the allocation plan",
-      "source": "https://github.com/ggml-org/llama.cpp/pull/25584",
-      "sha256": "35e1eb442712c9363b45492fc5072af6988e7485bda1e836b566d16cd1a06286",
-      "description_sha256": "d67dee734e0eb4e5aac5a062448866458d958c961940d112a5843840d0e8b528"
-    },
-    {
-      "path": "39-haswell-greedy-reduction/change.patch",
+      "path": "38-haswell-greedy-reduction/change.patch",
       "title": "Haswell greedy selection and candidate-copy bypass",
       "source": "https://github.com/ggml-org/llama.cpp/pull/30659",
       "sha256": "595e5fcc7673a1a2a2e0881a34d027dc12667f37f1b674aacfafe4d59473edea",
       "description_sha256": "3c1448f27dce510b9cc44272d10e36ac22d7524ca8f5d8b770f1032dced1e41d"
     },
     {
-      "path": "40-windows-mmap-release/change.patch",
+      "path": "39-windows-mmap-release/change.patch",
       "title": "Release copied Windows weight pages from the working set",
       "source": "https://github.com/stew675/llama-cpp-rdna-boosts/pull/269",
       "sha256": "d2733818f23ae047ec2c5e6d88949ea63b98f0dc57276185fae35fc6f2858a8c",
       "description_sha256": "06c3c2af4340fdd47f8c00457aed6281b7e3b5c91dea431ce088ed03570e10c7"
     },
     {
-      "path": "41-cpu-rms-head-rows/change.patch",
+      "path": "40-cpu-rms-head-rows/change.patch",
       "title": "Spread short CPU RMSNorm rows across heads and batches",
       "source": "https://github.com/ikawrakow/ik_llama.cpp/pull/2457",
-      "sha256": "d08e458ef6d37552f5f47a3ada356ef4d5d7b040ba71e85a4d6b5ea36cc369cf",
+      "sha256": "81a0a254128ea8f85f390e957ca681a7bfb313cbcc04d55d3277bb826cf6c959",
       "description_sha256": "ea92da4ba217c6bcd3085878d333ac369230c49efeb01c92660ff029508d05ee"
     },
     {
-      "path": "42-gguf-zero-axes/change.patch",
+      "path": "41-gguf-zero-axes/change.patch",
       "title": "Preserve zero-sized GGUF tensor axes",
       "source": "https://github.com/ggml-org/llama.cpp/pull/31845",
       "sha256": "fe5b27c6b7292ba87e5e12a788ec3206dfc0cb007010c3030a679c23ca59722c",
       "description_sha256": "d63d159801bee69f15e1806a158cf8610a2366338fe78bdbabf7c29b12b2eef6"
     },
     {
-      "path": "43-gguf-shape-bound/change.patch",
+      "path": "42-gguf-shape-bound/change.patch",
       "title": "Reject GGUF shapes before constructor overflow asserts",
       "source": "https://github.com/ggml-org/ggml/pull/1673",
       "sha256": "6ee069c2b2787bc586014706452fb1d392c9f8253ac88067b63d7f6185f0e20a",
       "description_sha256": "37f6674d14b9e8dce5da10386fcbbd04e141ca6315b009642dbd1b78cf3c646e"
     },
     {
-      "path": "44-rpc-transfer-bounds/change.patch",
+      "path": "43-rpc-transfer-bounds/change.patch",
       "title": "Check RPC transfers without unsigned wrap",
       "source": "https://github.com/ggml-org/ggml/pull/1671",
-      "sha256": "6b495357f12c97052747061b357792964e294ca0b11209f56159ab6062c3478b",
+      "sha256": "50670955e2e249c83e45a50ebd2554ed245bbd112dbcdca48686f8a476f609bb",
       "description_sha256": "12c9487f427c7a7c5c8fe23a6ef7468f3d97934f93dab4ef1c32fa2f0ae4c1f9"
     },
     {
-      "path": "45-x86-exact-neg128/change.patch",
+      "path": "44-x86-exact-neg128/change.patch",
       "title": "Exact x86 int8 dot products at minus 128",
       "source": "https://github.com/ggml-org/llama.cpp/pull/29359",
       "sha256": "5303dd560d2a8d3ac83c44e2987d37001ceab7f5d66f188a7ce354e934c71a5d",
       "description_sha256": "9c890423c47d044d43c4875b86d79ece49d6e9dd6d80e2b96b57b18707d86f85"
     },
     {
-      "path": "46-vulkan-queue-padding/change.patch",
+      "path": "45-vulkan-queue-padding/change.patch",
       "title": "Deterministic Vulkan queue descriptors",
       "source": "https://github.com/ggml-org/ggml/pull/1672",
-      "sha256": "414c902a9bfd5a9c374cb78c79c6e218f2bb92310be87ed337bad8e55e378402",
+      "sha256": "7b3ee5706756807041eaca5a97dd939a6175ff849434174630ef7457e93d235d",
       "description_sha256": "81bf518b55f3be5b9647958b13af475b0dd547ce3bcb567ad6428a298a5925fb"
     },
     {
-      "path": "47-native-repeat-window-bound/change.patch",
+      "path": "46-native-repeat-window-bound/change.patch",
       "title": "Bound the native repetition window",
       "source": "https://github.com/LostRuins/koboldcpp/security/advisories/GHSA-h59g-8cq4-cqjj",
       "sha256": "2c26bc5050e7f3d3e2534184db3f751c06e287b0c0e704daead5f499a75e3c48",
       "description_sha256": "061d96b4b534480abf46dc5796103f1acac0d01bc3a15d615a65880e6d58dde9"
     },
     {
-      "path": "48-haswell-iq4nl-decode/change.patch",
+      "path": "47-haswell-iq4nl-decode/change.patch",
       "title": "Exact AVX2 IQ4_NL row decoding",
       "source": "https://github.com/aktalascloud/strata-legacy-gpu/tree/157f5810bf0458b940521baf59f32fd2f71345c2/p40/patches/avx1-ple-iq4nl-shuffle",
       "sha256": "7bec73815f89a8c5af95da47b8b910cdceb3fa933af191a5913d14d5fc3758f0",
       "description_sha256": "8bff022e963ae3fdbc768f7dbbfc6d86c6c3a2be4ba6eeeb97a648bf1a1681c7"
     },
     {
-      "path": "49-sdcpp-reclaimed-capacity/change.patch",
+      "path": "48-sdcpp-reclaimed-capacity/change.patch",
       "title": "Honor the final reclaimed-memory capacity check",
       "source": "https://github.com/leejet/stable-diffusion.cpp/pull/2256",
       "sha256": "cf42978bb2535fa8ff1d3fb567e3f472ffed79795f8c85708b537d5ecaa1488b",
       "description_sha256": "9fe11becb97cc1fd21cff9ca5be80ff385ee792025be0d215a68b108d07cefd0"
     },
     {
-      "path": "50-native-f32-situ/change.patch",
+      "path": "49-native-f32-situ/change.patch",
       "title": "Native F32 SiTU with preserved stage rounding",
       "source": "https://github.com/leejet/stable-diffusion.cpp/pull/2210",
-      "sha256": "c8fbbf28e4fe6e9e982d2e7e2ea859be94cd80849792bc73fc6a98f7ae86b912",
+      "sha256": "e82bcbd1519fe93f33738273492f39dfc02a8d4dd9b9bd464a6a381ddcb2e5ad",
       "description_sha256": "8463fe9e2598bda3e4a81994233c254fc0ee778565f97e0c84486bf330226566"
     },
     {
-      "path": "51-cpu-release-expert-bounds/change.patch",
+      "path": "50-cpu-release-expert-bounds/change.patch",
       "title": "Check CPU expert indices in release builds",
       "source": "https://github.com/vllm-project/vllm/pull/65929",
       "sha256": "0f35a86502a86251ca08cd9039ed01ea527869125f833a2a7bd20bf37a2590c3",
       "description_sha256": "4b8addcb2c78343d49c1ee2fb759567c67c1c64811ec3208afbbf05f49eb3c61"
     },
     {
-      "path": "52-polaris-rms-vector-modulate/change.patch",
+      "path": "51-polaris-rms-vector-modulate/change.patch",
       "title": "Polaris F32 RMS weight and vector modulation fusion",
       "source": "https://github.com/leejet/stable-diffusion.cpp/pull/2273",
-      "sha256": "6935ad6cddfda8150b3282238c524fb2303a14386cd6b4b1c61b48ac2a7b11fa",
+      "sha256": "368c11ef566d4c813bd6bbcee119eac1c333342a43050d49415db941f76b04e1",
       "description_sha256": "67b725c24ddf64d3f9e71b20a4697988dae511a61d4ff1b582316eb1b28344e5"
     },
     {
-      "path": "53-vulkan-yarn-truncate/change.patch",
+      "path": "52-vulkan-yarn-truncate/change.patch",
       "title": "Respect model-selected YaRN truncation on Vulkan",
       "source": "https://github.com/ggml-org/llama.cpp/pull/30802",
-      "sha256": "e02492ce931d99c07278258282adb05d0f94cb76a7ed33ec2a7feb3b63c727e1",
+      "sha256": "94e30b87586fca2d348d81a410cfe706a5d0a46ab3249c11d49e1a57d44ba365",
       "description_sha256": "0ffe6d50a8633abb86aaebff9c8f98b365475961df502eef3e0a12e1c2f52ae5"
     },
     {
-      "path": "54-vulkan-topk-mask-bitset/change.patch",
+      "path": "53-vulkan-topk-mask-bitset/change.patch",
       "title": "Duplicate-safe Vulkan TopK masks without half arithmetic",
       "source": "https://github.com/ggml-org/llama.cpp/pull/31544",
-      "sha256": "f745c241c7db4a938442dddf496e360997d6537759966c214d52393c1b1a9e1f",
+      "sha256": "5c7fd3c0cde169d3e3296e9e8e299572e50f10065531b2040c5fa474d47c7f09",
       "description_sha256": "d1ba0bbfd8aa91e72c9bd2800adee349e10dc0e745697e55db34173e648faa18"
     },
     {
-      "path": "55-cpu-fwht-12-20/change.patch",
+      "path": "54-cpu-fwht-12-20/change.patch",
       "title": "CPU Hadamard12/20 with typed strided input",
       "source": "https://github.com/ggml-org/llama.cpp/pull/28490",
-      "sha256": "b3d28aa27aff5c349de6e31d7c9bbeec7d5178874ce60492c12dee8c2d46657d",
+      "sha256": "1b50726eea570d6db8e1e4db47c162d042d6c79c3a2342c0d67f917113b35762",
       "description_sha256": "14b1683f8e3b29535b9461ad3a738e5baf48b502d221431dd0416b2769bea8af"
     },
     {
-      "path": "56-haswell-fwht-low-stages/change.patch",
+      "path": "55-haswell-fwht-low-stages/change.patch",
       "title": "Fuse the first three Haswell FWHT stages",
       "source": null,
-      "sha256": "805a765eb42ca585e76815df9fd263aee5d49959e7e2c5c8e0a3926b87f8d8dc",
+      "sha256": "efe462e6cd60c321223915dd1b3b42e4c76344cf36442ebb7c3c35df4748a85e",
       "description_sha256": "c55f88084800a0de3cf2b3f473cc4d7708888df58dde12c65ef4726b33928d17"
     },
     {
-      "path": "57-polaris-rms-wide-cache8/change.patch",
+      "path": "56-polaris-rms-wide-cache8/change.patch",
       "title": "Retain wide fused RMS row inputs in registers",
       "source": null,
       "sha256": "5ce529b79a43f98385db0a0e70b008798266a7be68bd1a9efd8894ce10a949f2",
       "description_sha256": "8998c2a71b497805dac760d4707b31e5d743e5d1e9d207fd735c0e76b340240d"
     },
     {
-      "path": "58-clip-reserve-error/change.patch",
+      "path": "57-clip-reserve-error/change.patch",
       "title": "Propagate MTMD compute allocation failure",
       "source": "https://github.com/ggml-org/llama.cpp/pull/31988",
       "sha256": "a39ebe8846f4435b975f3594ed3050e8bea461cc90b846ada537c30930699243",
       "description_sha256": "ae89adb1a22d92e91e03b41630491f4b571f60bc52dcbdc4e362a6056cbb040b"
     },
     {
-      "path": "59-haswell-scale-copy/change.patch",
+      "path": "58-haswell-scale-copy/change.patch",
       "title": "Scale and copy wide F32 rows in one AVX2 pass",
       "source": null,
-      "sha256": "346076d43f6ef96740b0c5d1779f02d42c84078a205487e57c94e95932b5ca69",
+      "sha256": "2b07224677159a15ff4f4c2648a36445cf5887df438e1fb11e44a37d4955638b",
       "description_sha256": "4d0819591b97f03c18a8e447728b2374fbcf82262f5e944708dfcdf3cadcc474"
     },
     {
-      "path": "60-haswell-gdn-row-locality/change.patch",
+      "path": "59-haswell-gdn-row-locality/change.patch",
       "title": "Keep AVX2 Gated Delta Net state rows hot",
       "source": "https://github.com/ggml-org/llama.cpp/pull/32028",
-      "sha256": "de703e47961517a733dafa9b500fddae5aaf4ad0c2fa4feda454273e9786bd27",
+      "sha256": "06a440c822a81bbeaab71ae51ef127d0273120e07e10a937b31143262abd3e8b",
       "description_sha256": "6b2fa30cd9f7f82e2dc24907bf3fae44ac31d4d6490fa6108957de208209c6ba"
     },
     {
-      "path": "61-polaris-scale-vec4/change.patch",
+      "path": "60-polaris-scale-vec4/change.patch",
       "title": "Vectorize aligned FP32 Scale on Polaris",
       "source": null,
-      "sha256": "1e6526cdc6ac8aab264f83e284285fb030aa4f3675ef8abb2c90a527075cc5e5",
+      "sha256": "36e49ac2d12c4f8a7eeb501e70de68862782cf63a4bf5ae19aaf4925e943ac57",
       "description_sha256": "6d5ee3dba1b6569b437fea8c520e0f949756b7941a03b35b761b9ccebc2974c0"
     },
     {
-      "path": "62-vulkan-group-norm-grid/change.patch",
+      "path": "61-vulkan-group-norm-grid/change.patch",
       "title": "Validate Vulkan GroupNorm dimensions",
       "source": "https://github.com/ggml-org/llama.cpp/pull/31930",
-      "sha256": "94cad9937b6c2c12d09694f4477e94db32ae4503ef6c01bc2c2e4199af85cabc",
+      "sha256": "8d627d7751ef2c440d605ba53ad6f44bc19f2382c9c0fabdfd93cfbdebcc7bf2",
       "description_sha256": "2721ba3b8086a60470881becccb747503c5991829ca5d09de9b8caff086acf5e"
     },
     {
-      "path": "63-sampler-candidate-pack/change.patch",
+      "path": "62-sampler-candidate-pack/change.patch",
       "title": "Pack four sampling candidates per host iteration",
       "source": null,
       "sha256": "39cbd4762ec99a8b18bae4afe0590be1a456088cf04902bbb1999ebb22907a0b",
       "description_sha256": "d904038671d94b04039f5699e731f59b6e1e419a35de43e34dd5f02c5dd329a6"
     },
     {
-      "path": "64-yue2-cfg-logits-reuse/change.patch",
+      "path": "63-yue2-cfg-logits-reuse/change.patch",
       "title": "Reuse batched YuE2 logits across CFG decode steps",
       "source": null,
       "sha256": "be24e7aa4dd828e86e025b041421f7aeb371f460cdea909ce521d52936d1965a",
       "description_sha256": "5614169ecdccd195e600918794312c4c8d0a0053cdfb8cf60d95dbd8af4f3361"
     },
     {
-      "path": "65-recurrent-zero-rank/change.patch",
+      "path": "64-recurrent-zero-rank/change.patch",
       "title": "Reject zero ranks in recurrent model metadata",
       "source": "https://github.com/ggml-org/llama.cpp/pull/31948",
       "sha256": "a8ef1db3bf42720ba3a0f9196b46b0c52b89e44a88a3598acfb23fff9dd098f6",
       "description_sha256": "2e23ab44589a78bf870f49e03cdf2169560819384a7da5c66b919af2a1ea1635"
     },
     {
-      "path": "66-haswell-iq4-xs-pair/change.patch",
+      "path": "65-haswell-iq4-xs-pair/change.patch",
       "title": "Decode two IQ4_XS subblocks together with AVX2",
       "source": null,
       "sha256": "a157a55b86aefadcab016182c56da4a5f94a9e6e7cc16d4a71d92735409e5daa",
       "description_sha256": "faca719d8ce96f6dae116ddcac86d4ae2898e75f60d0c24bec0af9b72e8539b1"
     },
     {
-      "path": "67-haswell-q8-dot-guard/change.patch",
+      "path": "66-haswell-q8-dot-guard/change.patch",
       "title": "Shorten the AVX2 Q8_0 dot guard",
       "source": null,
       "sha256": "66343730519d7304faec9d8f423f4dccad1abdbdb2ccee105922260effb61467",
       "description_sha256": "ec4c2275015772ef79089a9b0bb8e187aad978c5d7f5f049927709d7e180ff33"
     },
     {
-      "path": "68-polaris-fa-kv-staging/change.patch",
+      "path": "67-polaris-fa-kv-staging/change.patch",
       "title": "Stage dense FlashAttention K/V blocks once per Polaris workgroup",
       "source": null,
-      "sha256": "3f9635b49d02ba2bdc1ad305345f5cde82c42f67214b3bcb8a5339832defed4b",
+      "sha256": "57d2db61693dd0107482c48d9408060006d8402f5a1269b4dc8debe2e12ac36d",
       "description_sha256": "9494820e683163b8b74c6291987aa88cc1921b7b1afd029e48a06c26782c369f"
     },
     {
-      "path": "69-yue2-nar-render-scratch/change.patch",
+      "path": "68-yue2-nar-render-scratch/change.patch",
       "title": "Reuse YuE2 NAR midpoint and velocity buffers",
       "source": null,
       "sha256": "ce7edb4d73928e5dfd249826dcae781cceb4cc89ea176da7a51b21f3c9d6fbba",
       "description_sha256": "965da4e37ecb21570882ccc6dd160e2ce2b0b69a6b3bf7504815efd0d64487ba"
     },
     {
-      "path": "70-vulkan-profiler-async-input/change.patch",
+      "path": "69-vulkan-profiler-async-input/change.patch",
       "title": "Drain Vulkan profiler ingress copies",
       "source": "https://github.com/ggml-org/llama.cpp/issues/27544",
-      "sha256": "764719a8f80c879b5ed44ed8ee8f8b869170c23b5b69261f11c708377287c9fe",
+      "sha256": "13436049717d0b5f48e261b7aa054963b88c606febd3950a1b800806d85cea7f",
       "description_sha256": "8d005ab3a7f95b1023e152c797948dd6ee95a33f591c2706aee5bf9ac83cc36b"
     },
     {
-      "path": "71-haswell-q8k-peak/change.patch",
+      "path": "70-haswell-q8k-peak/change.patch",
       "title": "Find Q8_K activation peaks with AVX2",
       "source": "https://github.com/ggml-org/llama.cpp/pull/32554",
       "sha256": "efe1da4d3eb124c5905d06dc1b226c40af5c140280628731c5c5805cb4c244a5",
       "description_sha256": "71735cf205001be2e73bd8ce2390203d8b301e8d4663640c3267a10d64c14b4d"
     },
     {
-      "path": "72-haswell-q8-0-decode/change.patch",
+      "path": "71-haswell-q8-0-decode/change.patch",
       "title": "Decode Q8_0 in eight-value AVX2 groups",
       "source": null,
       "sha256": "534460efb42048d5a791d0804dd0737b772ddfa88ed430b68b814be73a824d72",
       "description_sha256": "1fac085e5f1f77bce5983dcdfcab1f8c4bffd05cbc0b54c134d29518f5ad8d9a"
     },
     {
-      "path": "73-mingw-shader-literals/change.patch",
+      "path": "72-mingw-shader-literals/change.patch",
       "title": "Embed Vulkan modules with lower compiler memory use on MinGW",
       "source": null,
-      "sha256": "0e85eaba6c386c447f3116db02cd89c52f355de1b24a323b4423959b27bd989f",
+      "sha256": "4cb0009090e4b66fa7367fa7aedaeac18503beb75667909b2fce3ce73a4b1794",
       "description_sha256": "5c0ef043b4fef7ac82e99d51787d724ea9862600e30325eaa9b4015f99a43240"
     },
     {
-      "path": "74-sensenova-dflash-prefill-top1/change.patch",
+      "path": "73-sensenova-dflash-prefill-top1/change.patch",
       "title": "DFlash prefill and Vulkan top-one",
       "source": "https://huggingface.co/satellitedown/SenseNova-Loop-9B-abliterated-GGUF/blob/2644d93673251404271a0bdf22a4a4436c0d0a54/patches/0009-ggml-metal-top_k-of-one-value-as-an-argmax-speculati.patch",
       "sha256": "c6f0e62d2a810cefe641d68c59d4241a6fd2ce165184154984c1825a4e5087b0",
       "description_sha256": "54625e4dc12e1ffae0dad7efeee5f0bfbcfa463ced5bd9c39c8dd968ea866ab0"
-    },
-    {
-      "path": "75-rpc-allocation-layout/change.patch",
-      "title": "Key RPC allocation sizes by tensor layout",
-      "source": "https://github.com/ggml-org/llama.cpp/pull/33611",
-      "sha256": "ec2d3f90cc9175208a8452ddaf689c18abc6cfc1f640d94389cabb882d1f5cf6",
-      "description_sha256": "272f3404f68876dcdce5fbf5baae2d34b2ef40c838176ae3d0a8a5fa084af60b"
     }
   ],
   "empty_ports": [
@@ -538,9 +524,10 @@
     "video-cache-forwarding",
     "vulkan-comm-amalgamation",
     "vulkan-small-bar",
+    "buffer-split-view-tail",
     "rpc-iterative-graph",
     "scheduler-retain-buffers",
     "llama-graph-meta-pages"
   ],
-  "accepted_executable_sha256": "b3facf232cad11db0a66b093ac6f33be175695ec65de875d93cb6e83ea1ed502"
+  "accepted_executable_sha256": "3eade016ebddc821d12d7958e292e960abd4c16c13da7484fc4b2405631dedd2"
 }

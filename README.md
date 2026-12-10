@@ -1,6 +1,6 @@
 # KoboldCpp · Haswell AVX2 and Polaris Vulkan
 
-The December 4 KoboldCpp 1.126 build brings 47 upstream commits and 75 verified patches to Haswell AVX2 and Polaris Vulkan. [Upstream and engine review](results/mainstream-2026-12-04.md).
+KoboldCpp 1.126.2 brings 87 upstream commits and 73 verified local patches to Haswell AVX2 and Polaris Vulkan. [Upstream and engine review](results/mainstream-2026-12-10.md).
 
 [Русский](README.ru.md) · [Release / Скачать](https://github.com/aktalascloud/koboldcpp-avx2-vulkan-numa/releases/latest) · [Guide / Документация](performance/RUN.txt) · [Evidence / Данные](https://github.com/aktalascloud/koboldcpp-avx2-vulkan-numa/blob/v1.125-20261117-d9b2e6b5/results/performance-2026-11-11-kernels.json) · [Upstream](https://github.com/LostRuins/koboldcpp)
 

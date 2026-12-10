@@ -1,5 +1,5 @@
 diff --git a/otherarch/sdcpp/sdtype_adapter.cpp b/otherarch/sdcpp/sdtype_adapter.cpp
-index 94abb1e66..d81ece05e 100644
+index c0f3546df..014a82327 100644
 --- a/otherarch/sdcpp/sdtype_adapter.cpp
 +++ b/otherarch/sdcpp/sdtype_adapter.cpp
 @@ -389,6 +389,7 @@ struct SDLoadParams {
@@ -10,7 +10,7 @@ index 94abb1e66..d81ece05e 100644
      std::string uncond_diffusion_model_path;
      std::string clip_vision_path;
      std::string llm_path;
-@@ -1794,6 +1795,18 @@ static void kcpp_set_model_paths(SDLoadParams& lp, KcppLoadParams& klp)
+@@ -1796,6 +1797,18 @@ static void kcpp_set_model_paths(SDLoadParams& lp, KcppLoadParams& klp)
          klp.photomaker_enabled = false;
      }
  
@@ -29,7 +29,7 @@ index 94abb1e66..d81ece05e 100644
      //for models with TAE suppport, if vae is set, tae is off, and it looks like a tae, swap to tae
      if(kcpp_taesd_path=="" && !lp.vae_path.empty() && toLowerCase(lp.vae_path).rfind("tae")!=std::string::npos)
      {
-@@ -2014,6 +2027,9 @@ static sd_ctx_t* create_sd_context(const LoadParams& lp, const std::set<std::str
+@@ -2016,6 +2029,9 @@ static sd_ctx_t* create_sd_context(const LoadParams& lp, const std::set<std::str
      if (!lp.taesd_path.empty()) {
          sd_opt_check("taesd_path", sd_opt_set_string(opt, "taesd_path", lp.taesd_path.c_str()));
      }

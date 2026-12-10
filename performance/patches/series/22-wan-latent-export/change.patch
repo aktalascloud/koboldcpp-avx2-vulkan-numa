@@ -1,8 +1,8 @@
 diff --git a/koboldcpp.py b/koboldcpp.py
-index 9dd610c3d..1d066c4ea 100644
+index add9ba0a1..7dda8cb19 100644
 --- a/koboldcpp.py
 +++ b/koboldcpp.py
-@@ -9556,6 +9556,9 @@ Change Mode<br>
+@@ -9613,6 +9613,9 @@ Change Mode<br>
                              genresp = (json.dumps({"created":int(time.time()),"data":[{"b64_json":gendat}],"background":"opaque","output_format":"png","size":response_size,"quality":"medium"}).encode())
                          else:
                              genresp = (json.dumps({"images":[gendat],"parameters":{},"info":geninfo,"animated":genanim,"extra_data":gendatextra, "final_frame":genfinalframe}).encode())
@@ -13,7 +13,7 @@ index 9dd610c3d..1d066c4ea 100644
                              self.send_response(202 if is_sdcpp_imggen else 200)
                              self.send_header('content-length', str(len(genresp)))
 diff --git a/otherarch/sdcpp/sdtype_adapter.cpp b/otherarch/sdcpp/sdtype_adapter.cpp
-index d81ece05e..624956f57 100644
+index 014a82327..6c75eb1f8 100644
 --- a/otherarch/sdcpp/sdtype_adapter.cpp
 +++ b/otherarch/sdcpp/sdtype_adapter.cpp
 @@ -17,6 +17,7 @@
@@ -24,7 +24,7 @@ index d81ece05e..624956f57 100644
  #include <set>
  #include <tuple>
  #include <type_traits>
-@@ -3423,6 +3424,13 @@ sd_generation_outputs sdtype_generate(const sd_generation_inputs inputs)
+@@ -3425,6 +3426,13 @@ sd_generation_outputs sdtype_generate(const sd_generation_inputs inputs)
  
          // settle the resolved parameters into the video generation options;
          // only request-present fields are set (absent = library default)
@@ -38,7 +38,7 @@ index d81ece05e..624956f57 100644
          sd_result_t* vid_result = nullptr;
          {
              auto* opt = sd_vid_gen_opt_create();
-@@ -3489,6 +3497,25 @@ sd_generation_outputs sdtype_generate(const sd_generation_inputs inputs)
+@@ -3491,6 +3499,25 @@ sd_generation_outputs sdtype_generate(const sd_generation_inputs inputs)
  
          fflush(stdout);
  
