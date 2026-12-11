@@ -1,5 +1,5 @@
 diff --git a/ggml/src/ggml-cpu/ggml-cpu.c b/ggml/src/ggml-cpu/ggml-cpu.c
-index a4b6a99e7..33ba7f4e7 100644
+index ef5be268a..7dd080678 100644
 --- a/ggml/src/ggml-cpu/ggml-cpu.c
 +++ b/ggml/src/ggml-cpu/ggml-cpu.c
 @@ -3225,11 +3225,147 @@ static void clear_numa_thread_affinity(void) {
@@ -204,10 +204,10 @@ index a4b6a99e7..33ba7f4e7 100644
  #endif
  
 diff --git a/koboldcpp.py b/koboldcpp.py
-index fffabb7c4..a4a7099c3 100644
+index 3ec3b86b6..bab52dc4b 100644
 --- a/koboldcpp.py
 +++ b/koboldcpp.py
-@@ -925,6 +925,18 @@ def restore_stdout():
+@@ -927,6 +927,18 @@ def restore_stdout():
          saved_stdout = saved_stderr = saved_stdout_py = saved_stderr_py = stdout_nullfile = stdout_nullfile_py = None
  
  def get_default_threads():
@@ -226,7 +226,7 @@ index fffabb7c4..a4a7099c3 100644
      physical_core_limit = 1
      if os.cpu_count() is not None and os.cpu_count()>1:
          physical_core_limit = os.cpu_count() // 2
-@@ -978,10 +990,30 @@ lib_option_pairs = [
+@@ -980,10 +992,30 @@ lib_option_pairs = [
  default_option, cublas_option, hipblas_option, vulkan_option, noavx2_option, vulkan_noavx2_option, vulkan_failsafe_option, failsafe_option = (opt if file_exists(lib) or (os.name == 'nt' and file_exists(opt + ".dll")) else None for lib, opt in lib_option_pairs)
  runopts = [opt for lib, opt in lib_option_pairs if file_exists(lib)]
  
@@ -257,7 +257,7 @@ index fffabb7c4..a4a7099c3 100644
      libname = lib_default
  
      if not args: # debug helper: koboldcpp.py loaded by external script
-@@ -16013,6 +16045,7 @@ if __name__ == '__main__':
+@@ -16081,6 +16113,7 @@ if __name__ == '__main__':
      advparser.add_argument("--batchsize","--blasbatchsize","--batch-size","-b", help="Sets the logical batch size used in batched processing (default 512). Setting it to -1 disables batched mode, but keeps other benefits like GPU offload.", type=int,choices=[-1,16,32,64,128,256,512,1024,2048,4096], default=512)
      advparser.add_argument("--ubatchsize","--ubatch-size","-ub", help="Sets the physical batch size used in batched processing. Setting it to -1 uses the same value as batchsize (default).", type=int,choices=[-1,16,32,64,128,256,512,1024,2048,4096], default=-1)
      advparser.add_argument("--benchmark", help="Do not start server, instead run benchmarks. If filename is provided, appends results to provided file.", metavar=('[filename]'), nargs='?', const="stdout", type=str, default=None)

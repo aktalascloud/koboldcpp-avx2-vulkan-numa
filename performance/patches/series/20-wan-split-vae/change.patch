@@ -1,8 +1,8 @@
 diff --git a/otherarch/sdcpp/sdtype_adapter.cpp b/otherarch/sdcpp/sdtype_adapter.cpp
-index c0f3546df..014a82327 100644
+index aa39e6524..c64af4716 100644
 --- a/otherarch/sdcpp/sdtype_adapter.cpp
 +++ b/otherarch/sdcpp/sdtype_adapter.cpp
-@@ -389,6 +389,7 @@ struct SDLoadParams {
+@@ -392,6 +392,7 @@ struct SDLoadParams {
      std::string vae_path;
      std::string audio_vae_path;
      std::string taesd_path;
@@ -10,7 +10,7 @@ index c0f3546df..014a82327 100644
      std::string uncond_diffusion_model_path;
      std::string clip_vision_path;
      std::string llm_path;
-@@ -1796,6 +1797,18 @@ static void kcpp_set_model_paths(SDLoadParams& lp, KcppLoadParams& klp)
+@@ -1921,6 +1922,18 @@ static void kcpp_set_model_paths(SDLoadParams& lp, KcppLoadParams& klp)
          klp.photomaker_enabled = false;
      }
  
@@ -29,7 +29,7 @@ index c0f3546df..014a82327 100644
      //for models with TAE suppport, if vae is set, tae is off, and it looks like a tae, swap to tae
      if(kcpp_taesd_path=="" && !lp.vae_path.empty() && toLowerCase(lp.vae_path).rfind("tae")!=std::string::npos)
      {
-@@ -2016,6 +2029,9 @@ static sd_ctx_t* create_sd_context(const LoadParams& lp, const std::set<std::str
+@@ -2139,6 +2152,9 @@ static sd_ctx_t* create_sd_context(const LoadParams& lp, const std::set<std::str
      if (!lp.taesd_path.empty()) {
          sd_opt_check("taesd_path", sd_opt_set_string(opt, "taesd_path", lp.taesd_path.c_str()));
      }
@@ -39,50 +39,89 @@ index c0f3546df..014a82327 100644
      for (const auto& f : load_i32) {
          if (f.settle && sd_check_key(present, f.out)) {
              sd_opt_check(f.out, sd_opt_set_int(opt, f.out, lp.*f.p));
-diff --git a/otherarch/sdcpp/src/pipeline/diffusion_engine.cpp b/otherarch/sdcpp/src/pipeline/diffusion_engine.cpp
-index 473b14b83..9daade279 100644
---- a/otherarch/sdcpp/src/pipeline/diffusion_engine.cpp
-+++ b/otherarch/sdcpp/src/pipeline/diffusion_engine.cpp
-@@ -3090,27 +3090,35 @@ sd::Tensor<float> StableDiffusionGGML::decode_first_stage(const sd::Tensor<float
-     auto image_latents                = version == VERSION_P_H3_IMAGE && x.dim() == 5
-                                             ? sd::ops::slice(x, 3, 0, get_latent_channel())
-                                             : x;
--    auto latents                      = first_stage_model->diffusion_to_vae_latents(image_latents);
--    auto tiling_params                = first_stage_model->resolve_tiling_params(vae_tiling_params);
-+    // KCPP_WAN_SPLIT_DECODE: preserve the full encoder/latent normalization.
-+    // Only final video decoding uses the already-loaded independent TAE runner.
-+    auto decode_model = first_stage_model;
-+    const char* decoder_override = std::getenv("KCPP_WAN_TAE_DECODER");
-+    if (decode_video && version == VERSION_WAN2_2_TI2V && decoder_override && *decoder_override && preview_vae) {
-+        decode_model = preview_vae;
-+        LOG_INFO("KCPP split VAE: final video decoder=%s", decode_model->get_desc().c_str());
-+    }
-+    auto latents                      = decode_model->diffusion_to_vae_latents(image_latents);
-+    auto tiling_params                = decode_model->resolve_tiling_params(vae_tiling_params);
-     const bool prefer_temporal_tiling = decode_video && latents.dim() == 5 && latents.shape()[2] > 1 &&
--                                        first_stage_model->can_temporal_tile_decode();
-+                                        decode_model->can_temporal_tile_decode();
-     for (;;) {
-         int tile_size_w = static_cast<int>(latents.shape()[0]);
-         int tile_size_h = static_cast<int>(latents.shape()[1]);
-         float tile_overlap;
-         if (tiling_params.enabled &&
--            !first_stage_model->get_tile_sizes(tile_size_w, tile_size_h, tile_overlap, tiling_params,
-+            !decode_model->get_tile_sizes(tile_size_w, tile_size_h, tile_overlap, tiling_params,
-                                                latents.shape()[0], latents.shape()[1])) {
-             return {};
-         }
--        auto decoded = first_stage_model->decode(n_threads, latents, tiling_params, decode_video, circular_x, circular_y);
-+        auto decoded = decode_model->decode(n_threads, latents, tiling_params, decode_video, circular_x, circular_y);
-         if (sd_version_is_minimax_h3_image(version) && !decoded.empty() && decoded.dim() == 5) {
-             decoded = decoded.squeeze(2);
-         }
-         if (!decoded.empty() ||
-             !sd::backend_fit::prepare_vae_decode_retry_tiling(tiling_params, prefer_temporal_tiling,
--                                                              first_stage_model->last_compute_status(),
--                                                              tile_size_w, tile_size_h, first_stage_model->get_scale_factor())) {
-+                                                              decode_model->last_compute_status(),
-+                                                              tile_size_w, tile_size_h, decode_model->get_scale_factor())) {
-             return decoded;
-         }
+diff --git a/otherarch/sdcpp/src/api/generation_program.cpp b/otherarch/sdcpp/src/api/generation_program.cpp
+index 92b69a421..1b2f12357 100644
+--- a/otherarch/sdcpp/src/api/generation_program.cpp
++++ b/otherarch/sdcpp/src/api/generation_program.cpp
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ #include "api/generation_program.h"
+ 
+ #include <algorithm>
+@@ -328,6 +329,13 @@ namespace sd::api {
+             prepare_video_program(request);
+         else
+             prepare_image_program(request);
++        // KCPP_WAN_DGL_FINAL: the full VAE still encodes image inputs.
++        const auto* tiny_path = std::getenv("KCPP_WAN_TAE_DECODER");
++        const auto* capture_path = std::getenv("KCPP_WAN_LATENT_SNAPSHOT");
++        const bool split_wan = video && definition.version == VERSION_WAN2_2_TI2V && tiny_path && *tiny_path &&
++                               settings.tae_preview_only && !components.tae;
++        request.flags["kcpp_wan_final"] = split_wan || (video && capture_path && *capture_path);
++        fields["kcpp_wan_decoder"] = split_wan ? ", kcpp_wan_decoder = " + preview_decoder : "";
+         prepare_prompt_images(request);
+         if (sd_version_is_sensenova_u1(definition.version)) {
+             const auto input = sd::parse_prompt_input(values.at("negative_prompt").get<std::string>(), true);
+diff --git a/otherarch/sdcpp/src/api/templates/video_wan.dgl b/otherarch/sdcpp/src/api/templates/video_wan.dgl
+index e237d289c..c498c6fb0 100644
+--- a/otherarch/sdcpp/src/api/templates/video_wan.dgl
++++ b/otherarch/sdcpp/src/api/templates/video_wan.dgl
+@@ -198,9 +198,14 @@ fn main({{inputs}}) {
+     latent = sample(start, sigmas, predict = guided, method = method, rng = sampler_rng, eta = eta{{sample_options}})
+ {% endif %}
+ {% if flags.vace_reference %}
+-    output_frames = vae_decode(vae, dit_to_vae_latents(vae, latent[:, :, 1:]){{vae_run_options}})
++    final_latent = latent[:, :, 1:]
+ {% else %}
+-    output_frames = vae_decode(vae, dit_to_vae_latents(vae, latent){{vae_run_options}})
++    final_latent = latent
++{% endif %}
++{% if flags.kcpp_wan_final %}
++    output_frames = vae_decode(vae, final_latent, kcpp_wan_final = true{{kcpp_wan_decoder}}{{vae_run_options}})
++{% else %}
++    output_frames = vae_decode(vae, dit_to_vae_latents(vae, final_latent){{vae_run_options}})
+ {% endif %}
+     return {video = {frames = output_frames, fps_num = fps, fps_den = 1}, latent = latent, audio = {{audio}}}
+ }
+diff --git a/otherarch/sdcpp/src/dgl/bindings/components.cpp b/otherarch/sdcpp/src/dgl/bindings/components.cpp
+index 7d840d5ed..7e4118fdc 100644
+--- a/otherarch/sdcpp/src/dgl/bindings/components.cpp
++++ b/otherarch/sdcpp/src/dgl/bindings/components.cpp
+@@ -183,7 +183,23 @@ namespace sd::dgl {
+ 
+     Value vae_decode(Values& args, RunState&) {
+         auto& engine = *object<VAE>(args, "vae");
+-        auto output  = ops::decode_vae(engine, float_tensor(args, "latent"), vae_options(args));
++        const auto& input = float_tensor(args, "latent");
++        auto* final_decoder = &engine;
++        const auto* final_latents = &input;
++        Tensor<float> converted;
++        if (get_bool(args, "kcpp_wan_final")) {
++            // KCPP_WAN_DGL_DECODE: normalize using the selected codec.
++            if (args.count("kcpp_wan_decoder"))
++                final_decoder = object<VAE>(args, "kcpp_wan_decoder").get();
++            Model::ExecutionScope scope(*final_decoder);
++            scope.require_ready();
++            final_decoder->validate_vae_latent(input);
++            converted = final_decoder->dit_to_vae_latents(input);
++            if (converted.empty())
++                throw std::runtime_error("Wan final VAE latent conversion failed");
++            final_latents = &converted;
++        }
++        auto output = ops::decode_vae(*final_decoder, *final_latents, vae_options(args));
+         return get_string(args, "dtype") == "f32" ? tensor_value(std::move(output)) : image_to_u8(output);
      }
+ 
+diff --git a/otherarch/sdcpp/src/dgl/bindings/registration.cpp b/otherarch/sdcpp/src/dgl/bindings/registration.cpp
+index 6a066ef1c..7cdb19e1e 100644
+--- a/otherarch/sdcpp/src/dgl/bindings/registration.cpp
++++ b/otherarch/sdcpp/src/dgl/bindings/registration.cpp
+@@ -490,6 +490,8 @@ namespace sd::dgl {
+         registry["vae_decode"] = make_operation(
+             {required("vae", Kind::VAE), required("latent", Kind::Tensor), optional("tiling", Kind::Dict),
+              optional("circular_x", Kind::Boolean, false), optional("circular_y", Kind::Boolean, false),
++             optional("kcpp_wan_final", Kind::Boolean, false),
++             optional("kcpp_wan_decoder", Kind::VAE),
+              choice("dtype", {"u8", "f32"}, "u8")},
+             {Kind::Tensor}, vae_decode);
+         const auto conversion_args     = {required("vae", Kind::VAE), required("latent", Kind::Tensor)};

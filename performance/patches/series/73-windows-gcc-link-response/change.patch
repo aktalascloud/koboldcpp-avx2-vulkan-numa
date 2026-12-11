@@ -1,0 +1,30 @@
+diff --git a/Makefile b/Makefile
+index dbef9836c..737f9ad2d 100644
+--- a/Makefile
++++ b/Makefile
+@@ -500,15 +500,21 @@ VULKAN_LIB =
+ NOTIFY_MSG =
+ 
+ ifeq ($(OS),Windows_NT)
+-DEFAULT_BUILD = $(CXX) $(CXXFLAGS)  $^ -shared -o $@.dll $(LDFLAGS)
++# GCC expands the response file without a Windows-sized shell command.
++define KCPP_WIN_LINK_RESPONSE
++$(file >$@.dll.rsp,$(CXXFLAGS) $^ $(1) -shared -o $@.dll $(LDFLAGS))
++$(CXX) @$@.dll.rsp
++$(RM) $@.dll.rsp
++endef
++DEFAULT_BUILD = $(call KCPP_WIN_LINK_RESPONSE)
+ ifdef LLAMA_PORTABLE
+-FAILSAFE_BUILD = $(CXX) $(CXXFLAGS) $^ -shared -o $@.dll $(LDFLAGS)
+-NOAVX2_BUILD = $(CXX) $(CXXFLAGS) $^ -shared -o $@.dll $(LDFLAGS)
++FAILSAFE_BUILD = $(call KCPP_WIN_LINK_RESPONSE)
++NOAVX2_BUILD = $(call KCPP_WIN_LINK_RESPONSE)
+ endif
+ 
+ ifdef LLAMA_VULKAN
+ VULKAN_LIB = kcpp_src/lib/vulkan-1.lib
+-VULKAN_BUILD = $(CXX) $(CXXFLAGS) $^ $(VULKAN_LIB) -shared -o $@.dll $(LDFLAGS)
++VULKAN_BUILD = $(call KCPP_WIN_LINK_RESPONSE,$(VULKAN_LIB))
+ endif
+ 
+ ifdef LLAMA_CUBLAS

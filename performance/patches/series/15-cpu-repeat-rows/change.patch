@@ -19,7 +19,7 @@ index 35aa0c3cf..615629445 100644
  void ggml_barrier(struct ggml_threadpool * tp);
  
 diff --git a/ggml/src/ggml-cpu/ggml-cpu.c b/ggml/src/ggml-cpu/ggml-cpu.c
-index 33ba7f4e7..72da25490 100644
+index 7dd080678..c2ce75295 100644
 --- a/ggml/src/ggml-cpu/ggml-cpu.c
 +++ b/ggml/src/ggml-cpu/ggml-cpu.c
 @@ -3413,6 +3413,10 @@ static int ggml_get_n_tasks(struct ggml_tensor * node, int n_threads) {
@@ -34,7 +34,7 @@ index 33ba7f4e7..72da25490 100644
          case GGML_OP_LEAKY_RELU:
          case GGML_OP_SLEEP:
 diff --git a/ggml/src/ggml-cpu/ops.cpp b/ggml/src/ggml-cpu/ops.cpp
-index d960e94c4..efe49cff8 100644
+index 001c977cb..fdd75be23 100644
 --- a/ggml/src/ggml-cpu/ops.cpp
 +++ b/ggml/src/ggml-cpu/ops.cpp
 @@ -1731,12 +1731,31 @@ static void ggml_compute_forward_repeat_f32(

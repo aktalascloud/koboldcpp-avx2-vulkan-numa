@@ -1,0 +1,42 @@
+diff --git a/ggml/src/ggml-vulkan/ggml-vulkan.cpp b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
+index a805bb1e8..26262c7b2 100644
+--- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
++++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
+@@ -16010,7 +16010,9 @@ static bool ggml_vk_can_fuse_hc_post_gate(const struct ggml_cgraph * cgraph, int
+     const ggml_tensor * scale_out = cgraph->nodes[node_idx + 2];
+ 
+     // the shader folds scale -> sigmoid -> scale; a bias on either scale is not handled
+-    return ggml_get_unary_op(sigmoid) == GGML_UNARY_OP_SIGMOID &&
++    // KCPP_SCALE_ROWS_FUSION_GUARD: HC fusion still uses contiguous flat input.
++    return ggml_is_contiguous(scale_in->src[0]) &&
++           ggml_get_unary_op(sigmoid) == GGML_UNARY_OP_SIGMOID &&
+            ggml_get_op_params_f32(scale_in, 1) == 0.0f &&
+            ggml_get_op_params_f32(scale_out, 1) == 0.0f &&
+            scale_in->src[0]->type == GGML_TYPE_F32 &&
+diff --git a/otherarch/sdcpp/src/core/ggml_extend.cpp b/otherarch/sdcpp/src/core/ggml_extend.cpp
+index 52d9cfc83..8f55c5f49 100644
+--- a/otherarch/sdcpp/src/core/ggml_extend.cpp
++++ b/otherarch/sdcpp/src/core/ggml_extend.cpp
+@@ -129,8 +129,20 @@ ggml_tensor* ggml_ext_situ(GGMLRunnerContext* runner_ctx, ggml_tensor* hidden, g
+ #endif
+     if (!gate) {
+         const auto dim = hidden->ne[0] / 2;
+-        gate           = ggml_ext_slice(runner_ctx, hidden, 0, dim, 2 * dim);
+-        hidden         = ggml_ext_slice(runner_ctx, hidden, 0, 0, dim);
++        // KCPP_MOSS_FFN_VIEWS: preserve a supported native GLU above this fallback.
++        auto * c = runner_ctx->ggml_ctx;
++        auto * backend = runner_ctx->backend;
++        gate = ggml_ext_slice(runner_ctx, hidden, 0, dim, 2 * dim, false);
++        hidden = ggml_ext_slice(runner_ctx, hidden, 0, 0, dim, false);
++        const bool use_views = backend != nullptr &&
++            ggml_backend_dev_type(ggml_backend_get_device(backend)) == GGML_BACKEND_DEVICE_TYPE_GPU &&
++            ggml_backend_supports_op(backend, ggml_scale(c, hidden, 1.f / 25.f)) &&
++            ggml_backend_supports_op(backend, ggml_scale(c, gate, 0.25f)) &&
++            ggml_backend_supports_op(backend, ggml_sigmoid(c, gate));
++        if (!use_views) {
++            gate = ggml_cont(c, gate);
++            hidden = ggml_cont(c, hidden);
++        }
+     }
+     auto a = ggml_scale(runner_ctx->ggml_ctx, ggml_tanh(runner_ctx->ggml_ctx, ggml_scale(runner_ctx->ggml_ctx, gate, 0.25f)), 4.f);
+     a      = ggml_mul(runner_ctx->ggml_ctx, a, ggml_sigmoid(runner_ctx->ggml_ctx, gate));

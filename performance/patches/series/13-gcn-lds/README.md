@@ -1,5 +1,5 @@
-# GCN shared memory and driver gates
+# GCN Flash Attention shared memory gate
 
-Uses actual capabilities and the GCN shared-memory limit for Vulkan tuning.
+Retains the 32 KiB Polaris path using actual shared memory. GCN matrix-vector dispatch is upstream.
 
 [Source](https://github.com/doteyeso-ops/rx580-vulkan-fa-lds)

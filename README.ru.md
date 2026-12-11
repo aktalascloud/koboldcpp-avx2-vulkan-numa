@@ -1,6 +1,6 @@
 # KoboldCpp · Haswell AVX2 and Polaris Vulkan
 
-В сборку KoboldCpp 1.126.2 от 10 декабря вошли 87 коммитов upstream и 73 проверенных патча для Haswell AVX2 и Polaris Vulkan. [Обзор upstream и движков](results/mainstream-2026-12-10.md).
+В сборку KoboldCpp 1.127 от 11 декабря вошли 183 коммита upstream и 73 проверенных патча для Haswell AVX2 и Polaris Vulkan. Обновлён движок Stable Diffusion с DGL. [Обзор upstream и движков](results/mainstream-2026-12-11.md).
 
 [English](README.md) · [Скачать](https://github.com/aktalascloud/koboldcpp-avx2-vulkan-numa/releases/latest) · [Документация](performance/RUN.txt) · [Данные](https://github.com/aktalascloud/koboldcpp-avx2-vulkan-numa/blob/v1.125-20261117-d9b2e6b5/results/performance-2026-11-11-kernels.json) · [Upstream](https://github.com/LostRuins/koboldcpp)
 

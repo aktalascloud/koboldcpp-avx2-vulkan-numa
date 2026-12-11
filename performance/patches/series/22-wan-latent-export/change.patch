@@ -1,8 +1,8 @@
 diff --git a/koboldcpp.py b/koboldcpp.py
-index add9ba0a1..7dda8cb19 100644
+index a6560964b..11ea00d3e 100644
 --- a/koboldcpp.py
 +++ b/koboldcpp.py
-@@ -9613,6 +9613,9 @@ Change Mode<br>
+@@ -9673,6 +9673,9 @@ Change Mode<br>
                              genresp = (json.dumps({"created":int(time.time()),"data":[{"b64_json":gendat}],"background":"opaque","output_format":"png","size":response_size,"quality":"medium"}).encode())
                          else:
                              genresp = (json.dumps({"images":[gendat],"parameters":{},"info":geninfo,"animated":genanim,"extra_data":gendatextra, "final_frame":genfinalframe}).encode())
@@ -13,10 +13,10 @@ index add9ba0a1..7dda8cb19 100644
                              self.send_response(202 if is_sdcpp_imggen else 200)
                              self.send_header('content-length', str(len(genresp)))
 diff --git a/otherarch/sdcpp/sdtype_adapter.cpp b/otherarch/sdcpp/sdtype_adapter.cpp
-index 014a82327..6c75eb1f8 100644
+index c64af4716..3fe4c984c 100644
 --- a/otherarch/sdcpp/sdtype_adapter.cpp
 +++ b/otherarch/sdcpp/sdtype_adapter.cpp
-@@ -17,6 +17,7 @@
+@@ -18,6 +18,7 @@
  #include <cinttypes>
  #include <algorithm>
  #include <filesystem>
@@ -24,10 +24,10 @@ index 014a82327..6c75eb1f8 100644
  #include <set>
  #include <tuple>
  #include <type_traits>
-@@ -3425,6 +3426,13 @@ sd_generation_outputs sdtype_generate(const sd_generation_inputs inputs)
+@@ -3634,6 +3635,13 @@ sd_generation_outputs sdtype_generate(const sd_generation_inputs inputs)
  
-         // settle the resolved parameters into the video generation options;
-         // only request-present fields are set (absent = library default)
+         auto* opt = sd_vid_gen_opt_create();
+         settle_gen_options(opt, gp);
 +        // KCPP_WAN_LATENT_ONLY_RESULT: fail closed on stale/missing snapshots.
 +        const char* latent_only_env=std::getenv("KCPP_WAN_LATENT_ONLY");
 +        const char* latent_path_env=std::getenv("KCPP_WAN_LATENT_SNAPSHOT");
@@ -36,10 +36,10 @@ index 014a82327..6c75eb1f8 100644
 +            return sd_generation.error("KCPP: latent-only video requires a fresh owned capture path");
 +        }
          sd_result_t* vid_result = nullptr;
-         {
-             auto* opt = sd_vid_gen_opt_create();
-@@ -3491,6 +3499,25 @@ sd_generation_outputs sdtype_generate(const sd_generation_inputs inputs)
  
+         sd_status_t status = sd_generate_video(sd_ctx, opt, &vid_result);
+@@ -3663,6 +3671,25 @@ sd_generation_outputs sdtype_generate(const sd_generation_inputs inputs)
+         }
          fflush(stdout);
  
 +        if (latent_only) {
@@ -64,20 +64,20 @@ index 014a82327..6c75eb1f8 100644
          generated_audio = KcppAudio{};
          int output_fps = gp.vid_fps;
          if (vid_result != nullptr) {
-diff --git a/otherarch/sdcpp/src/pipeline/diffusion_engine.cpp b/otherarch/sdcpp/src/pipeline/diffusion_engine.cpp
-index 510c71053..64fa052d0 100644
---- a/otherarch/sdcpp/src/pipeline/diffusion_engine.cpp
-+++ b/otherarch/sdcpp/src/pipeline/diffusion_engine.cpp
-@@ -3136,6 +3136,12 @@ sd::Tensor<float> StableDiffusionGGML::decode_first_stage(const sd::Tensor<float
-         std::filesystem::rename(partial,target,error);
-         if (error) { std::filesystem::remove(partial,error);LOG_ERROR("Wan latent capture commit failed");return {}; }
+diff --git a/otherarch/sdcpp/src/dgl/bindings/components.cpp b/otherarch/sdcpp/src/dgl/bindings/components.cpp
+index eeeae5a14..a3180bc6e 100644
+--- a/otherarch/sdcpp/src/dgl/bindings/components.cpp
++++ b/otherarch/sdcpp/src/dgl/bindings/components.cpp
+@@ -225,6 +225,12 @@ namespace sd::dgl {
+             throw std::runtime_error("Wan latent capture commit failed");
+         }
          LOG_INFO("Saved Wan5B raw posterior snapshot: %llu float32 values",static_cast<unsigned long long>(count));
 +        // KCPP_WAN_LATENT_ONLY_EXPORT: deliberate export completion, no RGB decode.
 +        const char* latent_only=std::getenv("KCPP_WAN_LATENT_ONLY");
 +        if (latent_only && std::string(latent_only)=="1") {
 +            LOG_INFO("Wan5B latent export complete; external Pro decoder required");
-+            return {};
++            throw std::runtime_error("Wan5B latent-only export complete");
 +        }
      }
-     auto latents                      = decode_model->diffusion_to_vae_latents(image_latents);
-     auto tiling_params                = decode_model->resolve_tiling_params(vae_tiling_params);
+ 
+     Value vae_decode(Values& args, RunState&) {

@@ -33,10 +33,10 @@ index 56e1e5a63..33293a1e7 100644
 +OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 +SOFTWARE.
 diff --git a/otherarch/sdcpp/src/model/vae/tae.hpp b/otherarch/sdcpp/src/model/vae/tae.hpp
-index 362feb567..c64d82519 100644
+index b351a18c6..cc0c44682 100644
 --- a/otherarch/sdcpp/src/model/vae/tae.hpp
 +++ b/otherarch/sdcpp/src/model/vae/tae.hpp
-@@ -525,6 +525,63 @@ public:
+@@ -524,6 +524,63 @@ public:
      }
  };
  
@@ -100,7 +100,7 @@ index 362feb567..c64d82519 100644
  class TAEHV : public GGMLBlock {
  protected:
      bool decode_only;
-@@ -537,7 +594,7 @@ public:
+@@ -536,7 +593,7 @@ public:
      std::vector<bool> time_upscale   = {false, true, true};
  
  public:
@@ -109,7 +109,7 @@ index 362feb567..c64d82519 100644
          : decode_only(decode_only), version(version), is_wide(is_wide) {
          int patch = 1;
          if (version == VERSION_WAN2_2_TI2V) {
-@@ -556,7 +613,7 @@ public:
+@@ -555,7 +612,7 @@ public:
              patch          = 2;
              time_downscale = {true, true, false};
          }
@@ -118,7 +118,7 @@ index 362feb567..c64d82519 100644
          if (!decode_only) {
              blocks["encoder"] = std::shared_ptr<GGMLBlock>(new TinyVideoEncoder(z_channels, patch, time_downscale));
          }
-@@ -908,6 +965,7 @@ struct TinyVideoAutoEncoder : public VAE {
+@@ -907,6 +964,7 @@ struct TinyVideoAutoEncoder : public VAE {
      TAEHV taehv;
      bool decode_only = false;
      bool is_wide     = false;
@@ -126,7 +126,7 @@ index 362feb567..c64d82519 100644
  
      TinyVideoAutoEncoder(ggml_backend_t backend,
                           const String2TensorStorage& tensor_storage_map,
-@@ -923,13 +981,21 @@ struct TinyVideoAutoEncoder : public VAE {
+@@ -922,13 +980,21 @@ struct TinyVideoAutoEncoder : public VAE {
                  break;
              }
          }
@@ -150,7 +150,7 @@ index 362feb567..c64d82519 100644
      }
  
      bool supports_temporal_tiling(VAETemporalDirection direction) const override {
-@@ -969,7 +1035,7 @@ struct TinyVideoAutoEncoder : public VAE {
+@@ -968,7 +1034,7 @@ struct TinyVideoAutoEncoder : public VAE {
      }
  
      ggml_cgraph* build_graph(const sd::Tensor<float>& z_tensor, bool decode_graph) {
