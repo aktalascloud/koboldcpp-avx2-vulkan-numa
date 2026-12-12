@@ -1,0 +1,18 @@
+# KoboldCpp upstream and pipeline review - 2026-12-12
+
+The experimental branch advanced five commits from 2e6c6598 to cda44053. Version 1.127 now includes SD master-1134-456f52d, DGL shifted timesteps, Qwen Image 2.1 prefix caching, LoRA fixes and idle backend buffer release. Other changes refresh SDUI and restore older CPU Vulkan mode. [Comparison](https://github.com/LostRuins/koboldcpp/compare/2e6c6598...cda44053) · [DGL](https://github.com/LostRuins/koboldcpp/pull/2693) · [CPU mode](https://github.com/LostRuins/koboldcpp/pull/2712) · [Failsafe](https://github.com/LostRuins/koboldcpp/pull/2719).
+
+The ten open proposals covered image prompt cleanup, compaction, an additional SD sync, stacking, looping, SmartCache persistence, Linux ISA selection, lookahead sampling, grammar cache and VLM video. The broader SD sync changes the DGL integration. The local grammar path already uses stable indices. This build follows merged upstream changes. [Open proposals](https://github.com/LostRuins/koboldcpp/pulls) · [SD](https://github.com/LostRuins/koboldcpp/pull/2691) · [Grammar](https://github.com/LostRuins/koboldcpp/pull/2434).
+
+## Review by workload
+
+| Workload | Finding and decision |
+|---|---|
+| Text and speculative decoding | Keep AVX2 Q8_0, DFlash prefill and Vulkan top-one. At width 4096 the November 21 CPU row decoder medians were 706 and 553 ns. The standalone llama.cpp head targets Adreno OpenCL. The ik_llama SWA change needs separate cache-layout validation. [Operator data](haswell-q8-0-decode-20261121.json) · [llama.cpp](https://github.com/ggml-org/llama.cpp/pull/34447) · [ik_llama](https://github.com/ikawrakow/ik_llama.cpp/pull/3138) |
+| Photos and image edits | Use the integrated Qwen prefix cache. The November 19 matched-RGB ABDM medians were 124.05 s with stock kernels, 130.69 s with aligned reads and 140.51 s with attention register reuse. Keep the winning route. Defer separate CPU-offloaded LoRA merging until memory and output can be checked. [ABDM](rx580-abdm-20261119.json) · [LoRA](https://github.com/leejet/stable-diffusion.cpp/pull/2588) |
+| Photo and video enhancement | Stream model SHA-256 for both upscalers and face restoration. For the installed 284,340,240-byte GPEN example this removes a 271 MiB Python bytes allocation at session startup. The weight read and digest checks still run. |
+| Wan, VAE, interpolation and faces | Keep the existing Pro/Tiny paths and RIFE cadence. Stream MP4 hashes. Skip temporal state construction at zero strength. Otherwise reuse the float32 difference unless the guard accepts a changed frame. At 1280 x 720 one RGB float32 array occupies 10.55 MiB. This is array size, not a measured peak reduction. |
+| Music and effects | Reuse the exact SA3 bytes hashed for delivery, eliminating one full output read. Stream timeline stem hashes. Keep YuE2 and SA3 settings. The standalone audio.cpp optimizations addressed ACE Music. [ACE Music](https://github.com/0xShug0/audio.cpp/pull/1645) |
+| Speech, transcription and lip sync | Speech duration already comes from WAV sample count and rate. Skip the discarded FFmpeg probe for each speech stem. Keep probes for other formats. TTS and STT use configured remote services. Preserve speaker matching, lip-sync tracking and the existing final video stream copy. |
+
+The ordered 73-patch series reproduces the build source. Offline fixtures covered 12 temporal-filter combinations with identical RGB and guard decisions, the path and byte-return SFX contracts, and WAV handling through the mix boundary. These checks used stubbed audio operations. Startup and GET checks cover service readiness. Model generation, full video encoding and new throughput measurements are outside this pass.

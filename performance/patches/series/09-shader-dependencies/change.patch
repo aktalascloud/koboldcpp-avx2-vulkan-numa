@@ -1,5 +1,5 @@
 diff --git a/Makefile b/Makefile
-index 045395668..8b9da37a9 100644
+index 4d914b01f..d116c9f04 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -1022,15 +1022,17 @@ llamaserver: $(LLAMASERVER_SRCS) $(LLAMASERVER_COMMON_SRCS) build-info.h ggml.o

@@ -1,6 +1,6 @@
 {
-  "executable_sha256": "7e3eadf08d271e6e706cc829134187ea164aba17ea4c24bdc5f2d504b47d11ef",
-  "source_commit": "2e6c6598a12d4c989a6739c9efec181ebbe8fd5d",
+  "executable_sha256": "c6bf62bfc7461cc78afc2d227e84ac280a87ee334e4cef1505e8342c446a7fb1",
+  "source_commit": "cda4405359c750065e39122d7d903f8b814c381f",
   "validation_mode": "build-startup",
   "build_verified": true,
   "source_identity_verified": true,
@@ -17,7 +17,7 @@
   "cold_start_verified": true,
   "visible_window_verified": true,
   "startup_api_ready": true,
-  "checked": 1796969130.9764404,
+  "checked": 1797055955.3591309,
   "startup_evidence": "installation-verification.json",
   "scope": "Compile/source/hash, registered startup, visible window and API readiness only; no generation/speed validation."
 }

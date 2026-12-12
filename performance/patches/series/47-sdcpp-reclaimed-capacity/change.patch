@@ -1,8 +1,8 @@
 diff --git a/otherarch/sdcpp/src/core/execution_engine.cpp b/otherarch/sdcpp/src/core/execution_engine.cpp
-index 9c388ba59..9a77da606 100644
+index 60cd989b8..60d30f773 100644
 --- a/otherarch/sdcpp/src/core/execution_engine.cpp
 +++ b/otherarch/sdcpp/src/core/execution_engine.cpp
-@@ -966,6 +966,9 @@ namespace sd {
+@@ -972,6 +972,9 @@ namespace sd {
              } while (std::chrono::steady_clock::now() < deadline);
          }
          available               = manager.inspect_compute_backend_capacity(request, required_params, true);

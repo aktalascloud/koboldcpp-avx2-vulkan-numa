@@ -1,7 +1,7 @@
 {
-  "upstream": "2e6c6598a12d4c989a6739c9efec181ebbe8fd5d",
-  "tree": "97821edbd62996c6e5f31e64abe0b1c572ee4b08",
-  "snapshot_sha256": "18bfce9716b055518418929eee4afe09c7784a57a7c99748d7a0f4e80b1f51a2",
+  "upstream": "cda4405359c750065e39122d7d903f8b814c381f",
+  "tree": "f2d3630d240c3f2c1dcf09eb2e2c0bdfb577fdc3",
+  "snapshot_sha256": "cc70b012fd9b8fd5d6ee3e13c4005bd79d8a1f8b0e4b609aea60fa0b4214d59f",
   "patches": [
     {
       "path": "01-polaris-queue/change.patch",
@@ -49,21 +49,21 @@
       "path": "07-windows-numa/change.patch",
       "title": "Windows NUMA affinity",
       "source": "https://github.com/ggml-org/llama.cpp/pull/6832",
-      "sha256": "1c12cce37b54a94c93d56d159ceb57657d801d7701bdf2b1462420428b3b1359",
+      "sha256": "6efdadb1570ff068ee53215b0bb471a987b51bfe7fed441bd69b4e823cae1903",
       "description_sha256": "391aea618ec3aba9e2da2ab54ecaf1c2db0abcc2929699944caa0c80fe1ea31d"
     },
     {
       "path": "08-moe-prefill/change.patch",
       "title": "MoE prefill routing readback bypass",
       "source": "https://github.com/pauldmartinphd/llm-performance-engineering-notebook",
-      "sha256": "05d724281b9f33ef61400db2b9c642a8909e5bf1a59d7368c1ca2fd877e22e53",
+      "sha256": "f7c84c23c023087bb93078b9b2b7c9e4bc5f89caa9619c4eeec426572fe4cd1d",
       "description_sha256": "40a207e359dfeed529ea9c86271bdc04e8422db5fc14f1d5bb4030b185f2ff4b"
     },
     {
       "path": "09-shader-dependencies/change.patch",
       "title": "Invalidate shader artifacts on source changes",
       "source": null,
-      "sha256": "3930704895f2d248fb05cb43ef5351c2f5e0add040504e856a3f5d3bb9fe3da5",
+      "sha256": "be30a9efa60a29c98599c72a2c944ace0937253f010385f5c329ef67390a9601",
       "description_sha256": "929eb30b0ffa52832e9d7cd2aa70e8e899e64fa31beda20b700de548423b69ea"
     },
     {
@@ -84,7 +84,7 @@
       "path": "12-native-build-date/change.patch",
       "title": "Native build date in the UI",
       "source": null,
-      "sha256": "58b30b765b362a800644a86457d0b3c4a0646d7c5b067b0f51834a4680eca7ed",
+      "sha256": "c0e988b849466b6d4b2d7c3aa08a95c31898e3276a8ee32119c34c64c144a614",
       "description_sha256": "06ed85d33095d52f189b43ef6fd284f5c8adf16ab21dd65cc5c03d0fa8d3182d"
     },
     {
@@ -119,7 +119,7 @@
       "path": "17-video-jpeg95/change.patch",
       "title": "Video MJPEG quality 95",
       "source": null,
-      "sha256": "c96ea69b08b2ecba38f8175cdbcb5429aeebce9855004a1060077c527f1b7f72",
+      "sha256": "12e3190a4f97d163fbdd13d792d5446368cd79ed52abf72eaa04ca62a3e1d555",
       "description_sha256": "d7d7b73b8c4e9bbe5a77d74bfa6135873cec5b73e412fc05b0391715207cfd14"
     },
     {
@@ -140,7 +140,7 @@
       "path": "20-wan-split-vae/change.patch",
       "title": "Separate Wan encoder and decoder",
       "source": "https://github.com/advanced-lvl-up/Rx470-Vega10-Rx580-gfx803-gfx900-fix-AMD-GPU",
-      "sha256": "80323794aeb201a9d275a822b2c91ce0fb71df1d4552eb2e5c1aa1c46ebbf892",
+      "sha256": "42086132c540fc87feaf83ae017cf63790ec68b3e6b81859d69d1da93ed18cc4",
       "description_sha256": "b004010313e548a480a51dc7c792e4c6cd6eca5cbdabb3186c1cdc0f963e72a6"
     },
     {
@@ -154,7 +154,7 @@
       "path": "22-wan-latent-export/change.patch",
       "title": "Wan latent-only operation",
       "source": null,
-      "sha256": "8f9af28e3be2f195991b980a385b8cebbedc2da949a64545906d0f794c9defe4",
+      "sha256": "b8905c22ed2aaa2da38ac9b2492fd2e4400cc29b1cd1499ae64f95f71333d482",
       "description_sha256": "c55a9e250c6a19123fb3e98cb82575fd8e99505252d914311dd44e8c89c9dc0b"
     },
     {
@@ -168,7 +168,7 @@
       "path": "24-native-media-launcher/change.patch",
       "title": "Native media launcher integration",
       "source": null,
-      "sha256": "43a49204c2a3b27ec7a61c94a64ccaf581e628638e3e7f1a798971998b1b73e8",
+      "sha256": "cb56ee4103bda82a5fadb629d0f300a9b739c401bdeeef5e4917cdcfbd5aae47",
       "description_sha256": "c66352e58c3e6b034b7123a88dee5b8489c37eeecf3db187e057e68c5ea5ccd7"
     },
     {
@@ -182,7 +182,7 @@
       "path": "26-moss-runtime/change.patch",
       "title": "MOSS QKV, modulation and position cache",
       "source": "https://github.com/LostRuins/koboldcpp/pull/2576",
-      "sha256": "24c9a4ed70d9efceda18ec66e8f894f7c9b48db67d70d3e1a61cbe12dd70cafa",
+      "sha256": "19ae6880e596ecb9115baaa95094e7ab53cab4030e1153d4c55df965470fe5fd",
       "description_sha256": "4e34f155e7a94a692d162ca9fc625039ee05d389ab310c0200607b63871ef623"
     },
     {
@@ -329,7 +329,7 @@
       "path": "47-sdcpp-reclaimed-capacity/change.patch",
       "title": "Honor the final reclaimed-memory capacity check",
       "source": "https://github.com/leejet/stable-diffusion.cpp/pull/2256",
-      "sha256": "a6cc6ecff2cea6b384553210c80fdcd991dd1a6fc0b4f066c9c3eec5b7e297c8",
+      "sha256": "c70f04e042f18265ea41c0c261cef64e135e19ae22040e7179aec11b06c3f57a",
       "description_sha256": "9fe11becb97cc1fd21cff9ca5be80ff385ee792025be0d215a68b108d07cefd0"
     },
     {
@@ -511,7 +511,7 @@
       "path": "73-windows-gcc-link-response/change.patch",
       "title": "Windows GCC response files for Native DLL links",
       "source": null,
-      "sha256": "0db26ad7296051669106d161e9eabd1651d703b3971dd03815fb8a312a93197c",
+      "sha256": "a27ff77be520ec97e89ec29565c5f5a47c374c30a7b2c77a564b5d02e8555544",
       "description_sha256": "96bbdcad49eb303abfa2a1619a6af5525dd46b114663cb74a9a590159b786868"
     }
   ],
@@ -529,5 +529,5 @@
     "scheduler-retain-buffers",
     "llama-graph-meta-pages"
   ],
-  "accepted_executable_sha256": "7e3eadf08d271e6e706cc829134187ea164aba17ea4c24bdc5f2d504b47d11ef"
+  "accepted_executable_sha256": "c6bf62bfc7461cc78afc2d227e84ac280a87ee334e4cef1505e8342c446a7fb1"
 }

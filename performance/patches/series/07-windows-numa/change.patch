@@ -204,7 +204,7 @@ index ef5be268a..7dd080678 100644
  #endif
  
 diff --git a/koboldcpp.py b/koboldcpp.py
-index 3ec3b86b6..bab52dc4b 100644
+index 7075a1fa6..743700916 100644
 --- a/koboldcpp.py
 +++ b/koboldcpp.py
 @@ -927,6 +927,18 @@ def restore_stdout():
@@ -257,7 +257,7 @@ index 3ec3b86b6..bab52dc4b 100644
      libname = lib_default
  
      if not args: # debug helper: koboldcpp.py loaded by external script
-@@ -16081,6 +16113,7 @@ if __name__ == '__main__':
+@@ -16080,6 +16112,7 @@ if __name__ == '__main__':
      advparser.add_argument("--batchsize","--blasbatchsize","--batch-size","-b", help="Sets the logical batch size used in batched processing (default 512). Setting it to -1 disables batched mode, but keeps other benefits like GPU offload.", type=int,choices=[-1,16,32,64,128,256,512,1024,2048,4096], default=512)
      advparser.add_argument("--ubatchsize","--ubatch-size","-ub", help="Sets the physical batch size used in batched processing. Setting it to -1 uses the same value as batchsize (default).", type=int,choices=[-1,16,32,64,128,256,512,1024,2048,4096], default=-1)
      advparser.add_argument("--benchmark", help="Do not start server, instead run benchmarks. If filename is provided, appends results to provided file.", metavar=('[filename]'), nargs='?', const="stdout", type=str, default=None)

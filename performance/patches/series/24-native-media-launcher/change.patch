@@ -1,5 +1,5 @@
 diff --git a/koboldcpp.py b/koboldcpp.py
-index 11ea00d3e..545cee5d0 100644
+index 27aedd430..197ceb02f 100644
 --- a/koboldcpp.py
 +++ b/koboldcpp.py
 @@ -10281,6 +10281,26 @@ def show_gui():
@@ -100,7 +100,7 @@ index 11ea00d3e..545cee5d0 100644
          if model_var.get() == "" and sd_model_var.get() == "" and whisper_model_var.get() == "" and tts_model_var.get() == "" and embeddings_model_var.get() == "" and musicdiffusion_var.get() == "" and musicllm_var.get() == "" and nomodel.get()!=1 and rpcmode_var.get()!="host":
              # prevent launch without at least one valid model
              givehelp = show_gui_yesnobox("No Models Selected","Error: You need to load at least one AI model to continue.\n\nDo you want help finding a model?")
-@@ -12385,6 +12414,8 @@ def show_gui():
+@@ -12384,6 +12413,8 @@ def show_gui():
              auto_set_backend_gui(True)
  
      def save_config_gui():
@@ -109,7 +109,7 @@ index 11ea00d3e..545cee5d0 100644
          nonlocal kcpp_exporting_template
          kcpp_exporting_template = False
          export_vars()
-@@ -12400,6 +12431,8 @@ def show_gui():
+@@ -12399,6 +12430,8 @@ def show_gui():
          pass
  
      def load_config_gui(): #this is used to populate the GUI with a config file, whereas load_config_cli simply overwrites cli args
@@ -118,7 +118,7 @@ index 11ea00d3e..545cee5d0 100644
          file_type = [("KoboldCpp Settings", "*.kcpps *.kcppt")]
          global runmode_untouched, zenity_permitted
          filename = zentk_askopenfilename(filetypes=file_type, defaultextension=".kcppt", initialdir=None, title="Select kcpps or kcppt settings config file")
-@@ -12520,6 +12553,22 @@ def show_gui():
+@@ -12519,6 +12552,22 @@ def show_gui():
              mydict = vars(args)
              import_vars(mydict)
  
@@ -141,7 +141,7 @@ index 11ea00d3e..545cee5d0 100644
      # runs main loop until closed or launch clicked
      try:
          root.mainloop()
-@@ -16084,8 +16133,42 @@ def kcpp_main_process(launch_args, g_memory=None, gui_launcher=False):
+@@ -16083,8 +16132,42 @@ def kcpp_main_process(launch_args, g_memory=None, gui_launcher=False):
          if not args.prompt or args.benchmark or args.cli:
              print("Server was not started, main function complete. Idling.", flush=True)
  
