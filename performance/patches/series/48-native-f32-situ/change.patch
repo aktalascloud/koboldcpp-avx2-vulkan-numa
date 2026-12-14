@@ -130,10 +130,10 @@ index 4b67093aa..b12e3e038 100644
              {
                  ggml_compute_forward_swiglu_oai(params, dst);
 diff --git a/ggml/src/ggml-vulkan/ggml-vulkan.cpp b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
-index 18f0b42ff..80e1c7263 100644
+index cf2be3609..76679a8cf 100644
 --- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
 +++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
-@@ -4383,6 +4383,7 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
+@@ -4386,6 +4386,7 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
      CREATE_GLU(geglu, GEGLU)
      CREATE_GLU(reglu, REGLU)
      CREATE_GLU(swiglu, SWIGLU)
@@ -141,7 +141,7 @@ index 18f0b42ff..80e1c7263 100644
      CREATE_GLU(swiglu_oai, SWIGLU_OAI)
      CREATE_GLU(swiglu_clamp, SWIGLU_CLAMP)
      CREATE_GLU(geglu_erf, GEGLU_ERF)
-@@ -15041,6 +15042,7 @@ bool ggml_vk_build_graph(ggml_backend_vk_context * ctx, ggml_cgraph * cgraph, in
+@@ -15044,6 +15045,7 @@ bool ggml_vk_build_graph(ggml_backend_vk_context * ctx, ggml_cgraph * cgraph, in
          case GGML_GLU_OP_GEGLU:
          case GGML_GLU_OP_REGLU:
          case GGML_GLU_OP_SWIGLU:
@@ -149,7 +149,7 @@ index 18f0b42ff..80e1c7263 100644
          case GGML_GLU_OP_SWIGLU_OAI:
          case GGML_GLU_OP_GEGLU_ERF:
          case GGML_GLU_OP_GEGLU_QUICK:
-@@ -18102,6 +18104,10 @@ static bool ggml_backend_vk_device_supports_op(ggml_backend_dev_t dev, const ggm
+@@ -18108,6 +18110,10 @@ static bool ggml_backend_vk_device_supports_op(ggml_backend_dev_t dev, const ggm
                      return false;
              }
          case GGML_OP_GLU:

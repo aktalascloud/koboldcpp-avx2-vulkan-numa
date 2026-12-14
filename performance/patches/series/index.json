@@ -1,27 +1,27 @@
 {
-  "upstream": "cda4405359c750065e39122d7d903f8b814c381f",
-  "tree": "f2d3630d240c3f2c1dcf09eb2e2c0bdfb577fdc3",
-  "snapshot_sha256": "cc70b012fd9b8fd5d6ee3e13c4005bd79d8a1f8b0e4b609aea60fa0b4214d59f",
+  "upstream": "856df156cc27e978562cb0bd9207cfdb08f939cf",
+  "tree": "3f2478ce57a48e38e0cf12adee231120b961354b",
+  "snapshot_sha256": "c67515f3eececc3d04f9b4c3012d2a07ccda2ccb5f5bdeea5edf054384701121",
   "patches": [
     {
       "path": "01-polaris-queue/change.patch",
       "title": "Polaris Vulkan queue initialization",
       "source": "https://github.com/andrewdhannah/vulkan-polaris-llama",
-      "sha256": "0c260c11155ddcb743301f872e58eceeb54ad85c8008c4f5db295e70d8dd5635",
+      "sha256": "e84a0fa2edcbe5dd8dda664b5d76c97ef556668677cc833b7e4356c2c1497780",
       "description_sha256": "8b81b44a543ece845791dc089c1ed347fa776fcb3f5637fa541cf6eeb05dc0e8"
     },
     {
       "path": "02-vulkan-batched-submits/change.patch",
       "title": "Vulkan batched submissions",
       "source": "https://github.com/MohammadR3za/HybridMoE",
-      "sha256": "891d41a5084cb853350b74fde53574d3296a3faec8f585a72db78ef6fac99490",
+      "sha256": "3580f44ad69055801980529c101f3ede9c289094bb4fec054bc18ad1562e6fff",
       "description_sha256": "8056ceba8c4f3d61d7495024eac43a0728f3c6512f541892a1fc73569b8a1b39"
     },
     {
       "path": "03-polaris-tile64/change.patch",
       "title": "Polaris scalar FP32 64×64 tile",
       "source": "https://github.com/lakitu12/vkblas",
-      "sha256": "50ebf36d1c7d8d09b0311fbd43de484303422a9d5d7317869e075f4d5ec5611a",
+      "sha256": "4d622b58311d9bad84760ec454eddbe77c11f8b31591d8b41e771422618f6815",
       "description_sha256": "9e0e90630b3b7a53305d8329f7a1fe5375aedce50ed513f9dd005eeb16a9568b"
     },
     {
@@ -35,7 +35,7 @@
       "path": "05-win64-avx-inline/change.patch",
       "title": "Win64 inline AVX exp and SiLU",
       "source": null,
-      "sha256": "5cf511ca236302ec8bf9b3fbeafbeb5defb925f16b0bd94bd5c6d39536ccb94f",
+      "sha256": "fbbfc03802a3013bc03b58f73bcda631898ef1afe096ee63d1ab124831cf5418",
       "description_sha256": "359ff3102a5d2426884f294428304cc4180e86c55351ae8737a318ac5d4a1030"
     },
     {
@@ -56,28 +56,28 @@
       "path": "08-moe-prefill/change.patch",
       "title": "MoE prefill routing readback bypass",
       "source": "https://github.com/pauldmartinphd/llm-performance-engineering-notebook",
-      "sha256": "f7c84c23c023087bb93078b9b2b7c9e4bc5f89caa9619c4eeec426572fe4cd1d",
+      "sha256": "929ad70ebfd658de0d018ff59c122d5df4f8dbc4dc3f258d084188c8fda51796",
       "description_sha256": "40a207e359dfeed529ea9c86271bdc04e8422db5fc14f1d5bb4030b185f2ff4b"
     },
     {
       "path": "09-shader-dependencies/change.patch",
       "title": "Invalidate shader artifacts on source changes",
       "source": null,
-      "sha256": "be30a9efa60a29c98599c72a2c944ace0937253f010385f5c329ef67390a9601",
+      "sha256": "36ff5bc93c96986233457cd32762a7d49bb2894f101d51c941223a22e1e390e3",
       "description_sha256": "929eb30b0ffa52832e9d7cd2aa70e8e899e64fa31beda20b700de548423b69ea"
     },
     {
       "path": "10-polaris-tile-variants/change.patch",
       "title": "Polaris scalar FP32 tile variants",
       "source": "https://github.com/lakitu12/vkblas",
-      "sha256": "d8bb985106fff28364542d7963eea930ee080f0d51328b0db90cac32d712f098",
+      "sha256": "30a4b10dced54d46a18c0f3bf5e1d1b0037cb3a552b5d69ffc98c269d21025d9",
       "description_sha256": "7b9637f0ae3487ff397ad578b213ad4c44535746e1898d51ee6d41dab551819a"
     },
     {
       "path": "11-polaris-iq4-xs/change.patch",
       "title": "Polaris IQ4_XS matrix-vector geometry",
       "source": null,
-      "sha256": "dd378f50663768bc27d4eae0e439215a200253f8ffea36beb6b7f254159d410c",
+      "sha256": "6cf56312315e19ee4bb60268946717025f31ffe0fe768faa35799f6f3d2cccfd",
       "description_sha256": "25b41819e38eb62b695cb0fc6a8df333c18c39711ee65ef5a3369b25661995a4"
     },
     {
@@ -91,7 +91,7 @@
       "path": "13-gcn-lds/change.patch",
       "title": "GCN Flash Attention shared memory gate",
       "source": "https://github.com/doteyeso-ops/rx580-vulkan-fa-lds",
-      "sha256": "743e7472a0a989aa02846ceec5e433bc0f424d0b02af24b5e8fe9fe3a2e5915a",
+      "sha256": "2c92e1f781a911d9d1b179c34848e93cdd5b7723e0192e87bb19dea46eb9940e",
       "description_sha256": "83ac6cec7a965690d6353b155fc752c37f6c48aa8d44eb720114058826e7f84a"
     },
     {
@@ -119,7 +119,7 @@
       "path": "17-video-jpeg95/change.patch",
       "title": "Video MJPEG quality 95",
       "source": null,
-      "sha256": "12e3190a4f97d163fbdd13d792d5446368cd79ed52abf72eaa04ca62a3e1d555",
+      "sha256": "231878aa7aae312e6a0872f2dfb6348c4d1fc7ad162e40eba326f61ae3ae6136",
       "description_sha256": "d7d7b73b8c4e9bbe5a77d74bfa6135873cec5b73e412fc05b0391715207cfd14"
     },
     {
@@ -133,14 +133,14 @@
       "path": "19-polaris-conv-wg/change.patch",
       "title": "Optional Polaris convolution workgroup",
       "source": null,
-      "sha256": "2c3eac407ebd7ae38a824ef9db3287bf4dd35b083a6b908929938771e7d3cc0a",
+      "sha256": "2dec47e2c069080522905ae1aca5d71e6237df6ffa507aeee5094ac90ad8199c",
       "description_sha256": "9c09b6f879fa32ff14c3b9f6427e90eebb2321a5a02c1f877e3c92c9cde6f25a"
     },
     {
       "path": "20-wan-split-vae/change.patch",
       "title": "Separate Wan encoder and decoder",
       "source": "https://github.com/advanced-lvl-up/Rx470-Vega10-Rx580-gfx803-gfx900-fix-AMD-GPU",
-      "sha256": "42086132c540fc87feaf83ae017cf63790ec68b3e6b81859d69d1da93ed18cc4",
+      "sha256": "3ace7fde0bb72a5424773142fb464d6705a50e8734a634c44a78de3d83d83bf1",
       "description_sha256": "b004010313e548a480a51dc7c792e4c6cd6eca5cbdabb3186c1cdc0f963e72a6"
     },
     {
@@ -154,7 +154,7 @@
       "path": "22-wan-latent-export/change.patch",
       "title": "Wan latent-only operation",
       "source": null,
-      "sha256": "b8905c22ed2aaa2da38ac9b2492fd2e4400cc29b1cd1499ae64f95f71333d482",
+      "sha256": "15c36456c338d20f6c81acce5d00c58519610ef06ac19ccaa2462ff6c36706a5",
       "description_sha256": "c55a9e250c6a19123fb3e98cb82575fd8e99505252d914311dd44e8c89c9dc0b"
     },
     {
@@ -175,21 +175,21 @@
       "path": "25-legacy-vulkan-readback/change.patch",
       "title": "Independent legacy Vulkan readback",
       "source": "https://github.com/LostRuins/koboldcpp/pull/2564",
-      "sha256": "46ca71897def7e48dc2ede7879e42539644790099900884ca1b8930587ac281f",
+      "sha256": "9b980878006730b6f99865b12b2772aee55184eccd3668ebf50b3fec653e0078",
       "description_sha256": "0577e0f724cfa64b12222116673f6603d04a2a2325b1b22857e11b330ba80b45"
     },
     {
       "path": "26-moss-runtime/change.patch",
       "title": "MOSS QKV, modulation and position cache",
       "source": "https://github.com/LostRuins/koboldcpp/pull/2576",
-      "sha256": "19ae6880e596ecb9115baaa95094e7ab53cab4030e1153d4c55df965470fe5fd",
+      "sha256": "0204832b1e892077dba53cff9f306569cef12c7ef4a37fac5c4ece82432a8878",
       "description_sha256": "4e34f155e7a94a692d162ca9fc625039ee05d389ab310c0200607b63871ef623"
     },
     {
       "path": "27-moss-ffn-views/change.patch",
       "title": "MOSS FFN views and Polaris SCALE",
       "source": "https://github.com/LostRuins/koboldcpp/pull/2576",
-      "sha256": "d884d03ce10c85a4ef09b3e0e02f34880ba6db9c0d40d88a86eb771304c1b255",
+      "sha256": "a522c6933caee1c2ab82e948628b59e274c53f579536352e5f0326f13e2c5e38",
       "description_sha256": "7a1c25e6681f77ab512985e1d0526e817d9ae3b983d634518d75986f96281ea4"
     },
     {
@@ -224,7 +224,7 @@
       "path": "32-polaris-wide-k-prefill/change.patch",
       "title": "Polaris wide scalar Q4_K prefill",
       "source": "https://github.com/KessokuNet/infr/pull/12",
-      "sha256": "daee78c85754d1deb477267e467577e98aacac64756772bbaa54ecbca12ebe6e",
+      "sha256": "efcb83bf653f98df7045fce1ceaadcf5e9460ecd7edde9575b7a6fe3b4967114",
       "description_sha256": "33ea903f18e2d7f7742fcab14a2acd337c230ef36ef213d64713eee95a6f63d1"
     },
     {
@@ -245,14 +245,14 @@
       "path": "35-haswell-gelu-table/change.patch",
       "title": "AVX2 GELU and GEGLU table lookup",
       "source": "https://github.com/ggml-org/llama.cpp/pull/30232",
-      "sha256": "152dd3255b9935cb49a84079f1c32cb9d2df3e209a827a7ec41500180340895f",
+      "sha256": "a2ee0b63827c0550a22c3c8ca780d4291ac3649645590dee43c04aba496520c1",
       "description_sha256": "165369a0ede0f4f554ad8755a4ba22e1c9669d92bec52c5b084197b89c0fd3b8"
     },
     {
       "path": "36-vulkan-rms-row-stride/change.patch",
       "title": "Vulkan RMSNorm beyond the X workgroup limit",
       "source": "https://github.com/0xShug0/audio.cpp/pull/1120",
-      "sha256": "59562c05c88bfac614e90b0596af08bf428855652d39dae648de67c496600023",
+      "sha256": "caf115c04d9caadfd9d21603591047b9c901c1d5a775a488309ca02780bbb5d4",
       "description_sha256": "1f0edd21a9b42ae0dd5e6f5e2f607588f087ac7eccade619a1dfa7b3e4d133ff"
     },
     {
@@ -308,7 +308,7 @@
       "path": "44-vulkan-queue-padding/change.patch",
       "title": "Deterministic Vulkan queue descriptors",
       "source": "https://github.com/ggml-org/ggml/pull/1672",
-      "sha256": "91b7a4e2813821a7638dee7e1e218b551140b7ec3e0890a00415fbc3943b59fe",
+      "sha256": "6b7b456647796bbbd8c3401dbc2c06523c53f1790d5aa73813d6070b177a8612",
       "description_sha256": "81bf518b55f3be5b9647958b13af475b0dd547ce3bcb567ad6428a298a5925fb"
     },
     {
@@ -336,7 +336,7 @@
       "path": "48-native-f32-situ/change.patch",
       "title": "Native F32 SiTU with preserved stage rounding",
       "source": "https://github.com/leejet/stable-diffusion.cpp/pull/2210",
-      "sha256": "3427b5abb6e66c3edcde54789134527201f452141e3b90c3b35abba79d2ae2e9",
+      "sha256": "a4275d2207bc6009129965ee8dee91b8f1319c911bfc913fef111f9bf29bb009",
       "description_sha256": "8463fe9e2598bda3e4a81994233c254fc0ee778565f97e0c84486bf330226566"
     },
     {
@@ -350,21 +350,21 @@
       "path": "50-polaris-rms-vector-modulate/change.patch",
       "title": "Polaris F32 RMS weight and vector modulation fusion",
       "source": "https://github.com/leejet/stable-diffusion.cpp/pull/2273",
-      "sha256": "496b7ac7957122330ac7113dc945f13fa0552f31fee81ff74302f02313e5dd75",
+      "sha256": "a424d126c1b6bc535d22eb3b0ce0fbc2410ace8c77044572b8111bad8a26e400",
       "description_sha256": "67b725c24ddf64d3f9e71b20a4697988dae511a61d4ff1b582316eb1b28344e5"
     },
     {
       "path": "51-vulkan-yarn-truncate/change.patch",
       "title": "Respect model-selected YaRN truncation on Vulkan",
       "source": "https://github.com/ggml-org/llama.cpp/pull/30802",
-      "sha256": "14bdede4c9542033466abccfe4280e7fa91a0f26eaf28e4bdb250badd6bc19bd",
+      "sha256": "47447a798681686f687c8975b4f59e36c2a3127e2e5f9fe69b283f1dec2b43bb",
       "description_sha256": "0ffe6d50a8633abb86aaebff9c8f98b365475961df502eef3e0a12e1c2f52ae5"
     },
     {
       "path": "52-vulkan-topk-mask-bitset/change.patch",
       "title": "Duplicate-safe Vulkan TopK masks without half arithmetic",
       "source": "https://github.com/ggml-org/llama.cpp/pull/31544",
-      "sha256": "3acaeac3f332b8be3f4461454244a5e44159e6777f53591b874ce690417e3c05",
+      "sha256": "5825acc892b63a0785a696acd6d834f24a94dbde97dfc20b18d033c054efa6c0",
       "description_sha256": "d1ba0bbfd8aa91e72c9bd2800adee349e10dc0e745697e55db34173e648faa18"
     },
     {
@@ -392,7 +392,7 @@
       "path": "56-clip-reserve-error/change.patch",
       "title": "Propagate MTMD compute allocation failure",
       "source": "https://github.com/ggml-org/llama.cpp/pull/31988",
-      "sha256": "0ce9c12f66fe706e24ebc867f9c5acfed1045fa9423829c198467dff44e9c317",
+      "sha256": "896b9447af7e5d93e6312fdfdb53e4b7f5571afe89e524e3f6988f677d63365f",
       "description_sha256": "ae89adb1a22d92e91e03b41630491f4b571f60bc52dcbdc4e362a6056cbb040b"
     },
     {
@@ -413,14 +413,14 @@
       "path": "59-polaris-scale-vec4/change.patch",
       "title": "Vectorize aligned FP32 Scale on Polaris",
       "source": null,
-      "sha256": "be3e1f0f4d2e8e03d8f5a5b305506d1cecd17819b2be64c87a7e81959b37dc01",
+      "sha256": "95367742c9be5372e5d1df0201725366a45e2fe6f8861c4ffd2edce111ae4617",
       "description_sha256": "6d5ee3dba1b6569b437fea8c520e0f949756b7941a03b35b761b9ccebc2974c0"
     },
     {
       "path": "60-vulkan-group-norm-grid/change.patch",
       "title": "Validate Vulkan GroupNorm dimensions",
       "source": "https://github.com/ggml-org/llama.cpp/pull/31930",
-      "sha256": "8af875d840d81dd98099f3537bffa2bf3a4267fcda384cf243e3dc95c733f24d",
+      "sha256": "4784dee9a527eafecc8632404f3357d773c74c549cf5308f67272251171f4bb7",
       "description_sha256": "2721ba3b8086a60470881becccb747503c5991829ca5d09de9b8caff086acf5e"
     },
     {
@@ -462,7 +462,7 @@
       "path": "66-polaris-fa-kv-staging/change.patch",
       "title": "Stage dense FlashAttention K/V blocks once per Polaris workgroup",
       "source": null,
-      "sha256": "87794c278c6d672a13c74ed6cc67b3e22fe6909f28273884d9c9075986c7e7ca",
+      "sha256": "b000dcf76b0b6111f7d5e4948f6a2cedf7e9d838ff1d83c9c98581de8964d0a0",
       "description_sha256": "9494820e683163b8b74c6291987aa88cc1921b7b1afd029e48a06c26782c369f"
     },
     {
@@ -476,7 +476,7 @@
       "path": "68-vulkan-profiler-async-input/change.patch",
       "title": "Drain Vulkan profiler ingress copies",
       "source": "https://github.com/ggml-org/llama.cpp/issues/27544",
-      "sha256": "1a8cf5bbd3a889b3b25f084050e49951ac01f827be491c662da263587ea65e7a",
+      "sha256": "ab9fe45c558bc908a3537307b7e74592b3e1b9005ad5357e7b095c38c10e3f8e",
       "description_sha256": "8d005ab3a7f95b1023e152c797948dd6ee95a33f591c2706aee5bf9ac83cc36b"
     },
     {
@@ -511,7 +511,7 @@
       "path": "73-windows-gcc-link-response/change.patch",
       "title": "Windows GCC response files for Native DLL links",
       "source": null,
-      "sha256": "a27ff77be520ec97e89ec29565c5f5a47c374c30a7b2c77a564b5d02e8555544",
+      "sha256": "234288132b94069d45a751dc906decbe717b04100ddc098ab2086ce14a9e9fa6",
       "description_sha256": "96bbdcad49eb303abfa2a1619a6af5525dd46b114663cb74a9a590159b786868"
     }
   ],
@@ -529,5 +529,5 @@
     "scheduler-retain-buffers",
     "llama-graph-meta-pages"
   ],
-  "accepted_executable_sha256": "c6bf62bfc7461cc78afc2d227e84ac280a87ee334e4cef1505e8342c446a7fb1"
+  "accepted_executable_sha256": "d7e2d9b50f04e7fe493fc2f60ddffc9b5344b9af02f49a3918dbb7a551da9942"
 }

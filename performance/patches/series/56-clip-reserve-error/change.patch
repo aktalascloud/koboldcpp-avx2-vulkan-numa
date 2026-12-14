@@ -1,8 +1,8 @@
 diff --git a/tools/mtmd/mtmd-subcontext.cpp b/tools/mtmd/mtmd-subcontext.cpp
-index c203bc472..ab2fbcd85 100644
+index ea251d28d..e497a5a57 100644
 --- a/tools/mtmd/mtmd-subcontext.cpp
 +++ b/tools/mtmd/mtmd-subcontext.cpp
-@@ -568,7 +568,9 @@ void mtmd_subcontext::warmup_steps() {
+@@ -570,7 +570,9 @@ void mtmd_subcontext::warmup_steps() {
  
  mtmd_subcontext::support_info_graph mtmd_subcontext::reserve_compute_meta(const mtmd_image_f32_batch & batch) {
      ggml_cgraph * gf = mtmd_get_graph_builder(this, batch)->build();

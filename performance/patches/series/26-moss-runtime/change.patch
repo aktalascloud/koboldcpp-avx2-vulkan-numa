@@ -1,8 +1,8 @@
 diff --git a/Makefile b/Makefile
-index d116c9f04..4a085c403 100644
+index 191341f81..20997f27f 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -808,7 +808,7 @@ SDCPP_VOCAB_BASENAMES := $(filter-out src/tokenizers/vocab/vocab.h,$(sort $(shel
+@@ -810,7 +810,7 @@ SDCPP_VOCAB_BASENAMES := $(filter-out src/tokenizers/vocab/vocab.h,$(sort $(shel
  
  # The vocab tables (.hpp) and vocab.cpp, together with convert.cpp and
  # version.cpp, are only linked with sdmain
