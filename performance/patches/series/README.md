@@ -1,6 +1,6 @@
 # Native patch stack
 
-Apply in numeric order to `856df156cc27e978562cb0bd9207cfdb08f939cf`. [Index and SHA-256](index.json).
+Apply in numeric order to `cc02d5a2e7514e4f54f6883eb9012842c1013b23`. [Index and SHA-256](index.json).
 
 - [Polaris Vulkan queue initialization](01-polaris-queue/README.md)
 - [Vulkan batched submissions](02-vulkan-batched-submits/README.md)

@@ -96,10 +96,10 @@ index 3f6296bda..77439a832 100644
      } else {
          // Do an N-ary search to find the K-th largest value.
 diff --git a/kcpp_src/gpttype_adapter.cpp b/kcpp_src/gpttype_adapter.cpp
-index 0f2e6b7c2..dfaa6bee8 100644
+index 7d7dd3fe8..e6634ec8a 100644
 --- a/kcpp_src/gpttype_adapter.cpp
 +++ b/kcpp_src/gpttype_adapter.cpp
-@@ -8559,7 +8559,9 @@ generation_outputs gpttype_generate(const generation_inputs inputs)
+@@ -8561,7 +8561,9 @@ generation_outputs gpttype_generate(const generation_inputs inputs)
                      grammar!=nullptr || !startedsampling || dspark_needs_anchor)
                  {
                      draft_used = false;
@@ -110,7 +110,7 @@ index 0f2e6b7c2..dfaa6bee8 100644
                      int32_t decode_status = -1;
                      bool skipdecodelater = false;
  
-@@ -8588,7 +8590,7 @@ generation_outputs gpttype_generate(const generation_inputs inputs)
+@@ -8590,7 +8592,7 @@ generation_outputs gpttype_generate(const generation_inputs inputs)
                                          smartcache_quick_snapshot();
                                      }
                                      std::vector<gpt_vocab::id> chunk = parts[p];
@@ -119,7 +119,7 @@ index 0f2e6b7c2..dfaa6bee8 100644
                                      decode_status = kcpp_decode_main_and_spec(llama_ctx_v4, smallbatch.batch);
                                      if(p==0 && decode_status==1)
                                      {
-@@ -8614,7 +8616,7 @@ generation_outputs gpttype_generate(const generation_inputs inputs)
+@@ -8616,7 +8618,7 @@ generation_outputs gpttype_generate(const generation_inputs inputs)
                              for(int p=0;p<parts.size();++p)
                              {
                                  std::vector<gpt_vocab::id> chunk = parts[p];

@@ -1,8 +1,8 @@
 diff --git a/otherarch/sdcpp/sdtype_adapter.cpp b/otherarch/sdcpp/sdtype_adapter.cpp
-index 1073f0ec0..77063a030 100644
+index d9c1ba618..6b94c7120 100644
 --- a/otherarch/sdcpp/sdtype_adapter.cpp
 +++ b/otherarch/sdcpp/sdtype_adapter.cpp
-@@ -4327,7 +4327,7 @@ sd_generation_outputs sdtype_generate(const sd_generation_inputs inputs)
+@@ -4330,7 +4330,7 @@ sd_generation_outputs sdtype_generate(const sd_generation_inputs inputs)
              std::string video_avi;
              if(output_avi)
              {

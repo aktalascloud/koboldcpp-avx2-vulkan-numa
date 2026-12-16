@@ -1,15 +1,13 @@
 ## English
 
-35 upstream commits and 73 local patches. DGL preloads optional components using the generation loader settings. Scalar Vulkan FlashAttention limits workgroup size for narrow KV tiles. The GGML scheduler can grow in place.
+77 upstream commits and 73 local patches. DGL now skips eager loading with a VRAM limit. Fixes include Mirostat state reset, tail-free sampling, image prompt cleanup and final Responses stream deltas. Cold startup and GET checks passed. No speed measurements.
 
 ## Русский
 
-Вошли 35 коммитов upstream и 73 локальных патча. DGL предзагружает дополнительные компоненты с параметрами генерации. В скалярном FlashAttention исправлен выбор размера рабочей группы для узких блоков KV. Планировщик GGML может расширяться на месте.
+Вошли 77 коммитов upstream и 73 патча. При заданном лимите VRAM DGL откладывает загрузку компонентов. Исправлены сброс Mirostat, отсечение токенов, обработка промптов и передача последних токенов в Responses. Проверены холодный запуск и GET API. Скорость не измерялась.
 
-Haswell AVX2 · Vulkan Polaris · O3 · LTO · [Source / Исходники](https://github.com/LostRuins/koboldcpp/commit/856df156cc27e978562cb0bd9207cfdb08f939cf)
+Haswell AVX2 · Vulkan Polaris · O3 · LTO · [Source / Исходники](https://github.com/LostRuins/koboldcpp/commit/cc02d5a2e7514e4f54f6883eb9012842c1013b23)
 
-Native SHA-256 `d7e2d9b50f04e7fe493fc2f60ddffc9b5344b9af02f49a3918dbb7a551da9942`
+Native SHA-256 `a9854053767f4a56093ef6edc7c2f58bcd6512cb33754132e2a88d6f68e01c57`
 
-Cold startup and GET checks passed. Generation speed was not measured. Холодный запуск и проверка API прошли. Скорость генерации не измерялась.
-
-[Review / Обзор](results/mainstream-2026-12-14.md) · [Startup / Запуск](results/startup-d7e2d9b5.json) · [Patches / Патчи](performance/patches/series/README.md) · [Licenses / Лицензии](performance/NOTICE.md)
+[PR review / Обзор](results/mainstream-2026-12-16.md) · [Startup / Запуск](results/startup-a9854053.json) · [Patches / Патчи](performance/patches/series/README.md) · [Licenses / Лицензии](performance/NOTICE.md)

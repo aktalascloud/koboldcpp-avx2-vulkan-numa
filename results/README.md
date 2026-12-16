@@ -1,8 +1,8 @@
 # Validation records
 
-[December 14 upstream and PR review](mainstream-2026-12-14.md) · [Build and startup receipt](startup-d7e2d9b5.json)
+[December 16 upstream and PR review](mainstream-2026-12-16.md) · [Build and startup receipt](startup-a9854053.json)
 
-[Previous build reviews and startup receipts / Архив сборок и проверок](https://github.com/aktalascloud/koboldcpp-avx2-vulkan-numa/tree/v1.127-20261212-c6bf62bf/results)
+[Earlier builds / Предыдущие сборки](https://github.com/aktalascloud/koboldcpp-avx2-vulkan-numa/tree/v1.127-20261214-d7e2d9b5/results)
 
 The [November 19 RX 580 ABDM comparison](rx580-abdm-20261119.json) records seven real requests with identical RGB output. The original kernels had the lowest request median, 124.05 s. Aligned Q8_0 reads took 130.69 s and Q register reuse in FlashAttention took 140.51 s.
 

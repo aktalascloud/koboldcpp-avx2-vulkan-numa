@@ -1,8 +1,8 @@
 diff --git a/koboldcpp.py b/koboldcpp.py
-index 12e0cb930..e2452ab8d 100644
+index f27e93015..334f46b3e 100644
 --- a/koboldcpp.py
 +++ b/koboldcpp.py
-@@ -135,6 +135,18 @@ extra_images_max = 4 # for kontext/qwen img
+@@ -137,6 +137,18 @@ extra_images_max = 4 # for kontext/qwen img
  
  # global vars
  KcppVersion = "1.127"
@@ -21,7 +21,7 @@ index 12e0cb930..e2452ab8d 100644
  showdebug = True
  kcpp_instance = None #global running instance
  global_memory = {"tunnel_url": "", "restart_target":"", "input_to_exit":False, "load_complete":False, "restart_override_base_config":"", "last_active_timestamp":datetime.now(), "triggered_sleeping":False, "current_model":"initial_model", "base_config":"", "swapReqType": None, "loadedReqTypes": [], "autoswapmode": False}
-@@ -10265,7 +10277,7 @@ def show_gui():
+@@ -10296,7 +10308,7 @@ def show_gui():
          print("Adjusting tk scaling to try and fix scaling issues...")
          root.tk.call('tk','scaling', 2.25)
      root.geometry(str(windowwidth) + "x" + str(windowheight))
@@ -30,7 +30,7 @@ index 12e0cb930..e2452ab8d 100644
  
      gtooltip_box = None
      gtooltip_label = None
-@@ -14518,7 +14530,7 @@ def main(launch_args, default_args):
+@@ -14539,7 +14551,7 @@ def main(launch_args, default_args):
      # assign title to terminal on windows
      try:
          if os.name == 'nt':

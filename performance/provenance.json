@@ -1,7 +1,7 @@
 {
   "source": "https://github.com/LostRuins/koboldcpp",
   "branch": "concedo_experimental",
-  "commit": "856df156cc27e978562cb0bd9207cfdb08f939cf",
+  "commit": "cc02d5a2e7514e4f54f6883eb9012842c1013b23",
   "flags": [
     "-O3",
     "-march=haswell",
@@ -20,27 +20,27 @@
   "compiler_policy": "winlibs",
   "profile_flags": "",
   "lto_flags": "-flto=4 -fuse-linker-plugin",
-  "executable_sha256": "d7e2d9b50f04e7fe493fc2f60ddffc9b5344b9af02f49a3918dbb7a551da9942",
-  "patch_sha256": "c67515f3eececc3d04f9b4c3012d2a07ccda2ccb5f5bdeea5edf054384701121",
-  "seconds": 681.454069852829,
+  "executable_sha256": "a9854053767f4a56093ef6edc7c2f58bcd6512cb33754132e2a88d6f68e01c57",
+  "patch_sha256": "4d697e031e27068d44b025c4d417adedb6dedfca20bcfcfc1ff72b4420550491",
+  "seconds": 1281.0321819782257,
   "deployed": true,
   "cpu_hot_variant": "tiled-haswell",
   "cpu_extra_flags": "-march=haswell -mprefer-vector-width=256",
   "vulkan_hot_variant": "baseline",
   "vulkan_host_flags": "-fno-semantic-interposition -fno-ipa-cp-clone",
-  "native_source_signature": "b48d0529ccaa7216ddf6381c6a6b4499e057496d91fecfa895cebf4fc244b432",
+  "native_source_signature": "71796b59f00d7bd3d9f8daa63a1910d2e81b2e03f5beddca5cd7fd15bcede61b",
   "native_input_count": 3672,
   "native_dlls_reused": false,
   "native_validation_parent_sha256": null,
-  "build_date": "2026-12-14",
+  "build_date": "2026-12-16",
   "native_link_layout": "upstream-supported monolithic; KCPP_COMMONIZE=0; full backend LTO and explicit C ABI",
   "build_verified": true,
   "pgo_disabled_verified": true,
   "profile_units_used": 0,
   "profile_provenance": null,
   "native_dll_sha256": {
-    "koboldcpp_default.dll": "867c055097ba1e57e03cae6121d1d13f8c2bb95dcabb1fe2064b88828928b377",
-    "koboldcpp_vulkan.dll": "bf36f8d3f9ce7399e3502e63846031cabc87f02c10b04772f8a80c8877dfffec"
+    "koboldcpp_default.dll": "8679ffe16ba054a63985753b7a91e229a2e557ccfd951a29953d3475538aa941",
+    "koboldcpp_vulkan.dll": "fc05f41a7a1d5efd50078fcacebbf1c0418e7b0109c76d8ac10331310a2cdaa3"
   },
   "cpu_threads": {
     "threads": 16,
