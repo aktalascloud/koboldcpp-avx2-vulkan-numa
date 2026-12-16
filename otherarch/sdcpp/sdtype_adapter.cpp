@@ -423,6 +423,7 @@ struct SDLoadParams {
     sd_type_t wtype = SD_TYPE_COUNT;
     bool enable_mmap = false;
     bool auto_fit = false;
+    bool eager_load = false;
     lora_apply_mode_t lora_apply_mode = LORA_APPLY_AT_RUNTIME;
 };
 
@@ -532,7 +533,6 @@ struct SDGenParams {
     std::string scheduler;
     std::vector<float> custom_sigmas;
     std::string extra_sample_args;
-    std::string ref_image_args;
 
     // model family-specific sampling parameters
     float distilled_guidance = SD_UNSET_F32; // hard to infer which models actually use this
@@ -577,11 +577,14 @@ struct SDGenParams {
     int upscale = 0;
     int remove_limits = 0;
 
-    // state tracking
-    bool force_image_edit = false;
+    // controls the single ref image -> img2img routing for non-edit models
+    // (default true); doesn't make much sense as a generation parameter, but
+    // it's usually set through gendefaults
+    int img2img_fallback = SD_UNSET_I32;
 
     // request kind and routing, settled by kcpp_resolve_generation_parameters
     // before the upstream sd_*_gen_params structs are built
+    bool force_image_edit = false;
     bool is_vidgen      = false; // generated through the video path
     bool is_img2img     = false; // an input image is present
     bool is_passthrough = false; // one step at strength 0: return the input as-is
@@ -2143,6 +2146,7 @@ static const LoadI32 load_i32[] = {
 static const LoadBool load_bool[] = {
     {"use_mmap",           "enable_mmap",       &LoadParams::enable_mmap},
     {"auto_fit",           "auto_fit",          &LoadParams::auto_fit},
+    {"eager_load",         "eager_load",        &LoadParams::eager_load},
     {"flash_attention",    "flash_attn_mode",   &LoadParams::flash_attention, false},
     {"taesd",              nullptr,             &LoadParams::taesd},
 };
@@ -2543,7 +2547,6 @@ static sd_ctx_t* create_sd_context(const LoadParams& lp, const std::set<std::str
     if (opt == nullptr) {
         return nullptr;
     }
-    sd_opt_check("eager_load", sd_opt_set_bool(opt, "eager_load", true));
     sd_opt_check("lora_apply_mode", sd_opt_set_string(opt, "lora_apply_mode", sd_lora_apply_mode_name(lp.lora_apply_mode)));
     sd_opt_check("flash_attn_mode", sd_opt_set_string(opt, "flash_attn_mode", lp.flash_attn_mode.c_str()));
     for (const auto& f : load_str) {
@@ -2696,7 +2699,12 @@ static void kcpp_resolve_load_parameters(SDLoadParams& lp, KcppLoadParams& klp)
         printf("Using mmap for I/O\n");
     }
     if(lp.auto_fit) {
-        printf("Using auto-fit");
+        printf("Using auto-fit\n");
+    }
+    if(lp.eager_load) {
+        printf("Loading models early\n");
+    } else {
+        printf("Loading models on demand\n");
     }
     if(lp.params_backend != "" && lp.params_backend != "CPU") {
         printf("Parameters backend assignment: \"%s\"\n", lp.params_backend.c_str());
@@ -3384,7 +3392,6 @@ static const GenStr gen_str[] = {
     {"negative_prompt",  "negative_prompt",                     &SDGenParams::negative_prompt},
     {"sample_method",    "sample.method",                       &SDGenParams::sample_method},
     {"scheduler",        "sample.scheduler",                    &SDGenParams::scheduler},
-    {"ref_image_args",   "ref_image_args",                      &SDGenParams::ref_image_args},
     {"extra_sample_args","sample.args",                         &SDGenParams::extra_sample_args},
     {"cache_mode",       "cache.mode",                          &SDGenParams::cache_mode, dec_cache_mode},
     {"cache_options",    nullptr,                               &SDGenParams::cache_options},
@@ -3418,6 +3425,7 @@ static const GenBool gen_bool[] = {
     {"preview_on_demand", nullptr,                               &SDGenParams::preview_on_demand},
     {"preview_resize_on_callback", nullptr,                      &SDGenParams::preview_resize_on_callback},
     {"preview_encode_on_callback", nullptr,                      &SDGenParams::preview_encode_on_callback},
+    {"img2img_fallback",  nullptr,                               &SDGenParams::img2img_fallback},
 };
 static const GenVecStr gen_vec_str[] = {
     {"ref_audios",        nullptr,                               &SDGenParams::vid_ref_audios},
@@ -3637,12 +3645,7 @@ static std::string kcpp_resolve_generation_parameters(SDGenParams& gp, const Kcp
 
     gp.loras = gp.lora_map.get_lora_specs();
 
-    // ref_image_args: auto-resize prefix, forced edit mode when a preset is given
-    if (gp.ref_image_args.find("preset") != std::string::npos) {
-        gp.force_image_edit = true;
-        debugprintf("ref_image_args=\"%s\", forcing edit mode", gp.ref_image_args.c_str());
-    }
-    gp.ref_image_args = "resize_before_vae=on" + ((gp.ref_image_args.empty() ? "" : ",") + gp.ref_image_args);
+    gp.force_image_edit = !sd_field_value_or(gp.img2img_fallback, 1);
 
     gp.is_vidgen = info.is_video_model;
     const bool supports_reference_images = (gp.is_vidgen || info.supports_ref_image || info.is_kontext || klp.photomaker_enabled);
