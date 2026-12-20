@@ -62,7 +62,7 @@ def main():
     shader_object=SRC/'ggml-vulkan-shaders.o'
     if shader_object.exists():shader_object.unlink()  # -o must not preserve stale embedded SPIR-V.
     args=[*common,'-B','-f',str(BASE/'haswell.mk').replace('\\','/'),'-f',str(recipe_path).replace('\\','/'),
-          '-j'+str(options.jobs),'-o','ggml/src/ggml-vulkan-shaders.cpp','-o','vulkan-shaders-gen']
+          '-j'+str(options.jobs),'-o','ggml/src/ggml-vulkan-shaders.cpp','-o','ggml/src/ggml-vulkan-shaders.hpp','-o','vulkan-shaders-gen']
     embed_args=['-j1' if arg==f'-j{options.jobs}' else arg for arg in args]
     run([*embed_args,'ggml-vulkan-shaders.o'],environment,'shader-embed.log')
     if not shader_object.is_file() or shader_object.stat().st_mtime_ns < (SRC/'ggml/src/ggml-vulkan-shaders.cpp').stat().st_mtime_ns:
