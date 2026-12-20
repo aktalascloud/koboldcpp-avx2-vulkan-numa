@@ -1,0 +1,15 @@
+diff --git a/tools/mtmd/mtmd-subcontext.cpp b/tools/mtmd/mtmd-subcontext.cpp
+index f1594e00d..071facc73 100644
+--- a/tools/mtmd/mtmd-subcontext.cpp
++++ b/tools/mtmd/mtmd-subcontext.cpp
+@@ -641,7 +641,9 @@ mtmd_subcontext::support_info_graph mtmd_subcontext::reserve_compute_meta(const
+             backends.output_size = std::max(backends.output_size, ggml_backend_buft_get_alloc_size(backends.bufts.front(), out));
+         }
+     }
+-    ggml_backend_sched_reserve(backends.sched.get(), gf);
++    if (!ggml_backend_sched_reserve(backends.sched.get(), gf)) {
++        throw std::runtime_error("mtmd: failed to reserve compute buffers");
++    }
+     backends.last_graph_sig = 0;
+ 
+     const int n_splits = ggml_backend_sched_get_n_splits(backends.sched.get());

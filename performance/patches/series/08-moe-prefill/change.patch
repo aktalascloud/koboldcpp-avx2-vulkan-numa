@@ -1,5 +1,5 @@
 diff --git a/koboldcpp.py b/koboldcpp.py
-index 2938e8e5a..f27e93015 100644
+index e40c8afbd..80734c4f0 100644
 --- a/koboldcpp.py
 +++ b/koboldcpp.py
 @@ -1028,6 +1028,8 @@ def init_library():
@@ -11,7 +11,7 @@ index 2938e8e5a..f27e93015 100644
      libname = lib_default
  
      if not args: # debug helper: koboldcpp.py loaded by external script
-@@ -16169,6 +16171,7 @@ if __name__ == '__main__':
+@@ -16318,6 +16320,7 @@ if __name__ == '__main__':
      advparser.add_argument("--mmproj", metavar=('[filename]'), help="Select a multimodal projector file for vision models.", default="")
      advparser.add_argument("--mmprojcpu","--no-mmproj-offload", help="Force CLIP for Vision mmproj always on CPU.", action='store_true')
      advparser.add_argument("--lazy-mode", "--lazymode", dest="lazy_mode", choices=["auto", "on", "off"], default="auto", help="On-demand reading of architecture-marked tensors such as Qwen PLE embeddings: auto for tensors larger than 4 GiB, on to force lazy reading, off to keep them resident (default=auto).")
@@ -20,7 +20,7 @@ index 2938e8e5a..f27e93015 100644
      advparser.add_argument("--moecpu","--n-cpu-moe", "-ncmoe", metavar=('[layers affected]'), help="Keep the Mixture of Experts (MoE) weights of the first N layers in the CPU. If no value is provided, applies to all layers.", nargs='?', const=999, type=int, default=0)
      advparser.add_argument("--ffncpu","--n-cpu-ffn", "-ncffn", metavar=('[layers affected]'), help="Keep the dense FFN weights of the first N layers in the CPU. If no value is provided, applies to all layers.", nargs='?', const=999, type=int, default=0)
 diff --git a/src/llama-context.cpp b/src/llama-context.cpp
-index ecc1fd2ae..b61676166 100644
+index be5f59dd6..cd23a6594 100644
 --- a/src/llama-context.cpp
 +++ b/src/llama-context.cpp
 @@ -1,3 +1,4 @@
@@ -28,7 +28,7 @@ index ecc1fd2ae..b61676166 100644
  #include "llama-context.h"
  
  #include "ggml.h"
-@@ -3276,6 +3277,22 @@ bool llama_context::sched_copy_experts(ggml_backend_t backend, const ggml_tensor
+@@ -3555,6 +3556,22 @@ bool llama_context::sched_copy_experts(ggml_backend_t backend, const ggml_tensor
      }
  
      const ggml_tensor * ids = node->src[2];

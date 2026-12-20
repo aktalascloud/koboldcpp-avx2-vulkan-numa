@@ -1,13 +1,13 @@
 ## English
 
-77 upstream commits and 73 local patches. DGL now skips eager loading with a VRAM limit. Fixes include Mirostat state reset, tail-free sampling, image prompt cleanup and final Responses stream deltas. Cold startup and GET checks passed. No speed measurements.
+323 upstream commits. Stable Diffusion 1206, ACE Music updates and Vulkan command buffer replay. Verified 69 local patches. Four earlier fixes are now provided upstream. Cold startup and GET checks passed. No generation or speed measurements.
 
 ## Русский
 
-Вошли 77 коммитов upstream и 73 патча. При заданном лимите VRAM DGL откладывает загрузку компонентов. Исправлены сброс Mirostat, отсечение токенов, обработка промптов и передача последних токенов в Responses. Проверены холодный запуск и GET API. Скорость не измерялась.
+Вошли 323 коммита, включая Stable Diffusion 1206, обновления ACE Music и повторное использование командных буферов Vulkan. Проверены 69 локальных патчей. Ещё четыре исправления теперь входят в upstream. Проверены запуск и GET API. Скорость генерации не измерялась.
 
-Haswell AVX2 · Vulkan Polaris · O3 · LTO · [Source / Исходники](https://github.com/LostRuins/koboldcpp/commit/cc02d5a2e7514e4f54f6883eb9012842c1013b23)
+Haswell AVX2 · Vulkan Polaris · O3 · LTO · [Source / Исходники](https://github.com/LostRuins/koboldcpp/commit/00dea5044eb0597ec00b1304f1339e6c9ab9e258)
 
-Native SHA-256 `a9854053767f4a56093ef6edc7c2f58bcd6512cb33754132e2a88d6f68e01c57`
+Native SHA-256 `1f05aed0bf635b28cd55cff639fd68464c3869011635c4e7a55691b0bf4435a2`
 
-[PR review / Обзор](results/mainstream-2026-12-16.md) · [Startup / Запуск](results/startup-a9854053.json) · [Patches / Патчи](performance/patches/series/README.md) · [Licenses / Лицензии](performance/NOTICE.md)
+[PR review / Обзор](results/mainstream-2026-12-20.md) · [Startup / Запуск](results/startup-1f05aed0.json) · [Patches / Патчи](performance/patches/series/README.md) · [Licenses / Лицензии](performance/NOTICE.md)

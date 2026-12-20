@@ -1,0 +1,30 @@
+diff --git a/kcpp_src/vulkan_offline_compiler.h b/kcpp_src/vulkan_offline_compiler.h
+index b50d23e5b..5149d3591 100644
+--- a/kcpp_src/vulkan_offline_compiler.h
++++ b/kcpp_src/vulkan_offline_compiler.h
+@@ -150,6 +150,25 @@ void write_shaders(const Recipes & recipes, const std::string & compiler, const
+         // Keep upstream's byte-pointer interface with properly aligned word storage.
+         hdr << "extern const char * const " << name << "_data;\n"
+             << "extern const size_t " << name << "_len;\n";
++#if defined(__MINGW32__)
++        // MinGW materializes numeric initializers individually. Keep the original
++        // word arrays for Adreno's pointer lookup and omit the literal's terminator.
++        if (!adreno) {
++            constexpr char hex[] = "0123456789abcdef";
++            const auto * bytes = reinterpret_cast<const unsigned char *>(shaders.normal.data());
++            const size_t size = shaders.normal.size() * sizeof(uint32_t);
++            src << "alignas(4) static const char " << name << "_bytes[] =\n    \"";
++            for (size_t i = 0; i < size; ++i) {
++                if (i && i % 64 == 0) src << "\"\n    \"";
++                src << "\\x" << hex[bytes[i] >> 4] << hex[bytes[i] & 15];
++            }
++            src << "\";\n"
++                << "static_assert(sizeof(" << name << "_bytes) == " << size + 1 << ");\n"
++                << "const char * const " << name << "_data = " << name << "_bytes;\n"
++                << "const size_t " << name << "_len = " << size << ";\n";
++            continue;
++        }
++#endif
+         write_words(src, name, shaders.normal);
+         if (adreno && shaders.normal != shaders.avoid_8bit) {
+             write_words(src, name + "_avoid8", shaders.avoid_8bit);
