@@ -3321,13 +3321,13 @@ index 7379c51e7..5149d3591 100644
          if (adreno && shaders.normal != shaders.avoid_8bit) {
              write_words(src, name + "_avoid8", shaders.avoid_8bit);
 diff --git a/koboldcpp.py b/koboldcpp.py
-index 9ae9c0f70..02fb12397 100644
+index dbe10c178..87ce4d33b 100644
 --- a/koboldcpp.py
 +++ b/koboldcpp.py
 @@ -137,6 +137,18 @@ extra_images_max = 4 # for kontext/qwen img
  
  # global vars
- KcppVersion = "1.127"
+ KcppVersion = "1.127.1"
 +# KCPP_BUILD_DATE_PORT: package.py embeds the build day; launch time is not used.
 +def _kcpp_packaged_build_day():
 +    try:
@@ -4392,7 +4392,7 @@ index bf183f748..a054c3c44 100644
              return false;
          remaining_bytes_ -= size;
 diff --git a/src/llama-context.cpp b/src/llama-context.cpp
-index be5f59dd6..cd23a6594 100644
+index 30ef241d9..fd39b0738 100644
 --- a/src/llama-context.cpp
 +++ b/src/llama-context.cpp
 @@ -1,3 +1,4 @@

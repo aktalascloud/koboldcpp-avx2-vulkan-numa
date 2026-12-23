@@ -1,7 +1,7 @@
 {
-  "upstream": "00dea5044eb0597ec00b1304f1339e6c9ab9e258",
-  "tree": "9866552acf45ab9248a22e285180be551c2ad8fb",
-  "snapshot_sha256": "7e6d4826578a7888bd2c252c64621462416237c0b610a38cd5f7c9868fb56793",
+  "upstream": "e7aeaa0149bc2a561a08ba1cfb4283c2e28b0e4e",
+  "tree": "e6a5f314887613ab69c9a8c4a2094fbf18ae7192",
+  "snapshot_sha256": "e6d2178aeb402d9310bbdeacdbec28bcffaf4df87cfee2497bec07b2e808deea",
   "patches": [
     {
       "path": "01-polaris-queue/change.patch",
@@ -49,14 +49,14 @@
       "path": "07-windows-numa/change.patch",
       "title": "Windows NUMA affinity",
       "source": "https://github.com/ggml-org/llama.cpp/pull/6832",
-      "sha256": "b93327536b0a4020040a54fbd7fac86a41161dba3002c9b5c372bcddd54d90fa",
+      "sha256": "2829316f4141ac0a593785d67421cc6efd0ed6604b9ebb098b60821a4d8fa46c",
       "description_sha256": "391aea618ec3aba9e2da2ab54ecaf1c2db0abcc2929699944caa0c80fe1ea31d"
     },
     {
       "path": "08-moe-prefill/change.patch",
       "title": "MoE prefill routing readback bypass",
       "source": "https://github.com/pauldmartinphd/llm-performance-engineering-notebook",
-      "sha256": "37f8bd2c8595f94c4a590d97a31112480fb9090db1c28d39b3adc3216d7a3eef",
+      "sha256": "70ff01b1eee4e0e5b2f23dc673c098d8064e135717d4b275c6d4a8f8d07052fd",
       "description_sha256": "40a207e359dfeed529ea9c86271bdc04e8422db5fc14f1d5bb4030b185f2ff4b"
     },
     {
@@ -77,7 +77,7 @@
       "path": "11-native-build-date/change.patch",
       "title": "Native build date in the UI",
       "source": null,
-      "sha256": "f579932d44be07fba0d7759150539529479a424ba478165510c61574b058b1e2",
+      "sha256": "9aa4ca7f9885ccd833d836584ad83a2717cc27cf877705cae8b42eadb39c004b",
       "description_sha256": "06ed85d33095d52f189b43ef6fd284f5c8adf16ab21dd65cc5c03d0fa8d3182d"
     },
     {
@@ -147,7 +147,7 @@
       "path": "21-wan-latent-export/change.patch",
       "title": "Wan latent-only operation",
       "source": null,
-      "sha256": "dd8de522d87a68557e9627d9038543a0a33428aebe6e5ab2467cf786d50db4ea",
+      "sha256": "31a6a71d4a72ea6c11a34d213c54b417da72d548bb4e37ff2cf2eabca51eb74a",
       "description_sha256": "c55a9e250c6a19123fb3e98cb82575fd8e99505252d914311dd44e8c89c9dc0b"
     },
     {
@@ -161,7 +161,7 @@
       "path": "23-native-media-launcher/change.patch",
       "title": "Native media launcher integration",
       "source": null,
-      "sha256": "9ca1dda9dde6478650cba8003e45b0a25503fb2ca098957ac27456655c45119a",
+      "sha256": "5d1aa9a1829d8d80e4ff6ea99b0a987155f068255e299d71d41f072f340c7491",
       "description_sha256": "c66352e58c3e6b034b7123a88dee5b8489c37eeecf3db187e057e68c5ea5ccd7"
     },
     {
@@ -505,5 +505,5 @@
     "cpu-release-expert-bounds",
     "llama-graph-meta-pages"
   ],
-  "accepted_executable_sha256": "1f05aed0bf635b28cd55cff639fd68464c3869011635c4e7a55691b0bf4435a2"
+  "accepted_executable_sha256": "157887c2586f481c30d6673f74d32f7482479edf8addb22ae17f3d04d549644b"
 }

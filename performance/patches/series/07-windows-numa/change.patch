@@ -204,7 +204,7 @@ index 82cbaf866..58788426f 100644
  #endif
  
 diff --git a/koboldcpp.py b/koboldcpp.py
-index 9ae9c0f70..e40c8afbd 100644
+index dbe10c178..91898fa02 100644
 --- a/koboldcpp.py
 +++ b/koboldcpp.py
 @@ -939,6 +939,18 @@ def restore_stdout():

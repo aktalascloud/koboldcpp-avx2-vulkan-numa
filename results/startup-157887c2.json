@@ -1,0 +1,23 @@
+{
+  "executable_sha256": "157887c2586f481c30d6673f74d32f7482479edf8addb22ae17f3d04d549644b",
+  "source_commit": "e7aeaa0149bc2a561a08ba1cfb4283c2e28b0e4e",
+  "validation_mode": "build-startup",
+  "build_verified": true,
+  "source_identity_verified": true,
+  "pgo_enabled": false,
+  "lto": true,
+  "inference_tests_run": false,
+  "benchmarks_run": false,
+  "cpu_api": null,
+  "vulkan_api": null,
+  "gpu_benchmark": null,
+  "cpu_no_regression": null,
+  "vulkan_no_regression": null,
+  "media_verified": null,
+  "cold_start_verified": true,
+  "visible_window_verified": true,
+  "startup_api_ready": true,
+  "checked": 1798008087.2479458,
+  "startup_evidence": "installation-verification.json",
+  "scope": "Compile/source/hash, registered startup, visible window and API readiness only; no generation/speed validation."
+}

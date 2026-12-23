@@ -1,11 +1,11 @@
 diff --git a/koboldcpp.py b/koboldcpp.py
-index 80734c4f0..8f00602b0 100644
+index 17a38b521..66874daaa 100644
 --- a/koboldcpp.py
 +++ b/koboldcpp.py
 @@ -137,6 +137,18 @@ extra_images_max = 4 # for kontext/qwen img
  
  # global vars
- KcppVersion = "1.127"
+ KcppVersion = "1.127.1"
 +# KCPP_BUILD_DATE_PORT: package.py embeds the build day; launch time is not used.
 +def _kcpp_packaged_build_day():
 +    try:
