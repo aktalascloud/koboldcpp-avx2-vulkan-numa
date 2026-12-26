@@ -1,5 +1,7 @@
 # KoboldCpp 1.127.1 · Haswell AVX2 / RX 580 Vulkan
 
+> **Archived.** This fork will receive no further updates. Development continues in [Nekko Polaris](https://github.com/aktalascloud/nekko-agent).
+
 [Русский](README.ru.md) · [Download](https://github.com/aktalascloud/koboldcpp-avx2-vulkan-numa/releases/latest) · [Upstream](https://github.com/LostRuins/koboldcpp) · [Media](https://github.com/aktalascloud/koboldcpp-media-pipeline)
 
 Portable Windows x64 inference. Extract `koboldcpp-windows-haswell-vulkan.zip`, run `koboldcpp-nocuda.exe` and select your GGUF model. [Configuration](performance/RUN.txt) · [Build from source](performance/BUILD.md)
